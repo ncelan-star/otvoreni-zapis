@@ -8,7 +8,7 @@ Upute za provjeru zapisa, lokalni pregled stranice i dodavanje novih zapisa. Pos
 | --- | --- |
 | `provjeri.py` | ulaz u provjeru iz korijena; prosljeđuje argumente i izlazni kod alatu `scripts/verify` |
 | `scripts/verify/` | provjera zapisa (Python 3.8+, samo standardna biblioteka), testovi i JSON sheme |
-| `scripts/prepare-record/` | lokalna priprema novog zapisa, samo `--dry-run` |
+| `scripts/prepare-record/` | lokalna priprema novog zapisa, samo `--dry-run` (Python, PDF preko pandoca i WeasyPrinta) |
 | `site/` | statička stranica (Astro) |
 | `atestacije/` | buduće atestacije EAS i Nostr NIP-32 |
 | `INTERVENCIJE.md` | javni zapisnik intervencija |
@@ -136,6 +136,45 @@ Prethodni SHA-256: 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9b
 ```
 
 Stara datoteka i njezin redak u `ARWEAVE.md` ostaju nepromijenjeni. Nakon objave na Arweaveu nova verzija dobiva vlastiti redak u tablici, a unos u `VERZIJE.md` mijenja stanje. Provjera nepromjenjivosti u CI-ju odbija izmjenu, brisanje ili preimenovanje arhiviranih datoteka.
+
+## Priprema novog zapisa
+
+`scripts/prepare-record` radi samo lokalnu pripremu (`--dry-run` je zadani i jedini način). Ništa ne šalje na mrežu.
+
+```sh
+python scripts/prepare-record drugi-esej.md \
+  --source https://nikolacelan.substack.com/p/... \
+  --version 0.1
+```
+
+Alat:
+
+1. računa SHA-256 i veličinu izvornih bajtova Markdowna,
+2. izrađuje A4 PDF s autorom, ORCID-om i SHA-256 Markdowna u zaglavlju teksta i podnožju svake stranice,
+3. sastavlja Arweave oznake prema `ARWEAVE.md` (`App-Name`, `Title`, `File-Name`, `Author`, `ORCID`, `SHA-256`, `File-SHA-256`, `Source`, `Series`, `Version`, `Content-Type`; uz `--previous` i `Previous-SHA-256`),
+4. sprema `manifest.json`, `arweave-retci.md`, PDF i pomoćne datoteke u novu mapu `priprema/<naziv>/` (ili `--out <mapa>`).
+
+Ako izlazna mapa postoji, alat prekida rad i ne prepisuje ništa. Mapa `priprema/` je u `.gitignore`. `--execute` prekida rad s izlaznim kodom 3 i porukom da je upload onemogućen. Ostale opcije: `--title`, `--author`, `--orcid`, `--series`, `--previous <sha256>`, `--no-pdf`.
+
+### Alati za PDF
+
+PDF se izrađuje alatima [pandoc](https://pandoc.org/installing.html) (3.x) i [WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) (60 ili noviji):
+
+```sh
+# macOS
+brew install pandoc weasyprint
+# Debian/Ubuntu
+sudo apt install pandoc weasyprint        # ili: pip install weasyprint
+# Windows
+winget install JohnMacFarlane.Pandoc
+pip install weasyprint                    # uz GTK runtime prema uputama WeasyPrinta
+```
+
+Bez tih alata priprema završava bez PDF-a, a `manifest.json` navodi koji alat nedostaje. `scripts/verify` i dalje koristi samo standardnu biblioteku Pythona.
+
+PDF koji izradi WeasyPrint sprema objekte u komprimirane tokove (`/ObjStm`). `scripts/verify` tada broj stranica prijavljuje kao NEPROVJERENO; veličina i SHA-256 provjeravaju se normalno.
+
+Testovi: `python -m unittest discover -s scripts/prepare-record/tests -t scripts/prepare-record/tests -v` (test PDF-a preskače se ako alati nisu instalirani).
 
 ## Atestacije i intervencije
 

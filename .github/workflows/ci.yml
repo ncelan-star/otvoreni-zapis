@@ -29,6 +29,8 @@ jobs:
           python-version: "3.x"
       - name: Testovi provjere
         run: python -m unittest discover -s scripts/verify/tests -t scripts/verify/tests -v
+      - name: Testovi pripreme zapisa
+        run: python -m unittest discover -s scripts/prepare-record/tests -t scripts/prepare-record/tests -v
       - name: Offline provjera zapisa
         run: python scripts/verify --offline
 
