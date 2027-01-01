@@ -1,0 +1,29 @@
+{
+  "name": "Slijepa proba: Turing, Wittgenstein i granica testa - Primjerak 1",
+  "description": "Autorski primjerak 1 od 100 eseja Slijepa proba: Turing, Wittgenstein i granica testa. Arhivirani zapis: ar://KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgODAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjgwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9IiNmNWYxZTgiLz48cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI1NDAiIGhlaWdodD0iNzQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTFhMWEiIHN0cm9rZS13aWR0aD0iMiIvPjxnIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmaWxsPSIjMWExYTFhIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIzMDAiIHk9IjI1MCIgZm9udC1zaXplPSI0NCI+U2xpamVwYSBwcm9iYTwvdGV4dD48dGV4dCB4PSIzMDAiIHk9IjMwMCIgZm9udC1zaXplPSIyMiI+VHVyaW5nLCBXaXR0Z2Vuc3RlaW4gaSBncmFuaWNhIHRlc3RhPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMzgwIiBmb250LXNpemU9IjI0Ij5OaWtvbGEgxIxlbGFuPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iNTYwIiBmb250LXNpemU9IjMwIj5QcmltamVyYWsgMSBvZCAxMDA8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSI2MTAiIGZvbnQtc2l6ZT0iMTgiIGxldHRlci1zcGFjaW5nPSIzIj5BVVRPUlNLSSBQUklNSkVSQUs8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSI3MzAiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiPlNIQS0yNTYgTUQgMDcxMmFhYWFhZGEyZmMyNzMwOTA1MjhiOGFiOWM3NDk3MzdkNTExMjlkZmU2MWNlYWJlMDNmMjMyZmY5YmM2ODwvdGV4dD48L2c+PC9zdmc+",
+  "external_url": "https://arweave.net/KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "title": "Slijepa proba: Turing, Wittgenstein i granica testa",
+  "author": "Nikola Čelan",
+  "orcid": "https://orcid.org/0009-0001-6517-5376",
+  "arweave": "ar://KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "arweave_gateway": "https://arweave.net/KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "sha256_markdown": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68",
+  "sha256_pdf": "e399f3c6baa08432eb60bdc8ba68e0858001f7a8a0f7b1c7b33ecc648241f176",
+  "edition": "Primjerak 1 od 100",
+  "attributes": [
+    {
+      "trait_type": "Primjerak",
+      "value": 1,
+      "max_value": 100
+    },
+    {
+      "trait_type": "Autor",
+      "value": "Nikola Čelan"
+    },
+    {
+      "trait_type": "Vrsta",
+      "value": "Autorski primjerak"
+    }
+  ]
+}

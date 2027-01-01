@@ -1,0 +1,31 @@
+name: NFT
+
+on:
+  pull_request:
+    paths: ["nft/**", ".gitmodules", ".github/workflows/nft.yml"]
+  push:
+    paths: ["nft/**", ".gitmodules", ".github/workflows/nft.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nft:
+    name: NFT — Foundry i generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Testovi generatora metapodataka
+        run: python -m unittest discover -s nft/generator/tests -t nft/generator/tests -v
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: forge build i forge test
+        working-directory: nft
+        run: |
+          forge build
+          forge test -vv
