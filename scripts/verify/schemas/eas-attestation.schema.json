@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ncelan-star/otvoreni-zapis/scripts/verify/schemas/eas-attestation.schema.json",
+  "title": "Otvoreni zapis — EAS atestacija (v0.1)",
+  "description": "Zapis atestacije Ethereum Attestation Service vezane za SHA-256 zapisa. Provjerava se struktura; potpis i stanje na lancu provjeravaju se zasebno.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "verzija_formata", "vrsta", "zapis_sha256", "eas", "potpisnik"],
+  "properties": {
+    "format": {"const": "eas"},
+    "verzija_formata": {"const": "0.1"},
+    "vrsta": {"enum": ["recenzija", "prigovor", "potvrda"]},
+    "zapis_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "zapis_datoteka": {"type": "string", "minLength": 1},
+    "tekst_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 teksta recenzije ili prigovora"},
+    "tekst_poveznica": {"type": "string", "pattern": "^(https://|ar://)"},
+    "potpisnik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vrsta"],
+      "properties": {
+        "vrsta": {"enum": ["ljudski", "strojni"]},
+        "ime": {"type": "string", "minLength": 1},
+        "orcid": {"type": "string", "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"},
+        "operater": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "datum": {"type": "string", "format": "date"}
+      }
+    },
+    "eas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chain_id", "schema_uid", "uid", "attester", "time"],
+      "properties": {
+        "chain_id": {"type": "integer", "minimum": 1},
+        "schema_uid": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+        "uid": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+        "attester": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"},
+        "recipient": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"},
+        "time": {"type": "integer", "minimum": 0},
+        "revocable": {"type": "boolean"},
+        "onchain": {"type": "boolean"},
+        "tx_hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r", "s", "v"],
+          "properties": {
+            "r": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+            "s": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+            "v": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

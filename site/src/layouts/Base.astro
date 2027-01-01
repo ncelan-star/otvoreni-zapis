@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { GITHUB } from '../lib/repo.mjs';
+interface Props { title: string; description?: string; current?: string; wide?: boolean }
+const { title, description = 'Otvoreni zapis: javni zapisi, hashovi i recenzije.', current = '', wide = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  ['', 'Katalog'], ['recenzije/', 'Recenzije'], ['pravilnik/', 'Pravilnik'],
+  ['specifikacija/', 'Specifikacija'], ['intervencije/', 'Intervencije'],
+];
+---
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · Otvoreni zapis</title>
+  <meta name="description" content={description} />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="referrer" content="no-referrer" />
+  <script is:inline>
+    try { const t = localStorage.getItem('oz-tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href={base}>Otvoreni zapis</a>
+      <nav aria-label="Glavna navigacija">
+        {nav.map(([href, label]) => <a href={base + href} aria-current={current === label ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <button type="button" id="tema" aria-label="Promijeni svijetli ili tamni način">Tema</button>
+    </div>
+  </header>
+  <main>
+    <div class:list={['wrap', { wide }]}>
+      <slot />
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      Statička stranica bez kolačića, praćenja i vanjskih fontova. Izvorne datoteke i povijest izmjena: <a href={GITHUB}>GitHub</a>.
+    </div>
+  </footer>
+  <script is:inline>
+    document.getElementById('tema').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('oz-tema', root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

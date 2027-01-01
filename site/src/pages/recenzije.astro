@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { marked } from 'marked';
+import { loadCatalog, hrDate, blobUrl, orcidUrl } from '../lib/repo.mjs';
+const { records, removedFiles } = loadCatalog();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const all = [];
+for (const r of records) {
+  for (const rv of r.reviews) {
+    all.push({ ...rv, record: r, html: await marked.parse(rv.body) });
+  }
+}
+const reviewFiles = [...new Set(records.flatMap((r) => r.reviewFiles))].filter((n) => !removedFiles.has(n));
+const human = all.filter((x) => x.kind === 'ljudska').length;
+const machine = all.filter((x) => x.kind === 'strojna').length;
+---
+<Base title="Recenzije" current="Recenzije">
+  <p class="kicker">Recenzije</p>
+  <h1>Recenzije zapisa</h1>
+  <p class="lead">Recenzije su vezane za SHA-256 zapisa. Ljudska recenzija nosi ORCID recenzenta. Strojna recenzija nosi imenovanog operatera, model i datum.</p>
+  <p class="note">Ukupno {all.length}: ljudskih {human}, strojnih {machine}. Recenzije su potpisane imenom u tekstu; kriptografski potpisi se ovdje ne provjeravaju. Izvorne datoteke: {reviewFiles.map((n, i) => <>{i > 0 && ', '}<a href={blobUrl(n)}>{n}</a></>)}.</p>
+
+  <div class="filters" role="group" aria-label="Filtar recenzija">
+    <button type="button" data-filter="sve" aria-pressed="true">Sve ({all.length})</button>
+    <button type="button" data-filter="ljudska" aria-pressed="false">Ljudske, ORCID ({human})</button>
+    <button type="button" data-filter="strojna" aria-pressed="false">Strojne, AI ({machine})</button>
+    <button type="button" data-filter="kronoloski" aria-pressed="false">Kronološki</button>
+  </div>
+  <p id="prazno" class="note" hidden>Nema recenzija u ovom filtru.</p>
+
+  <div id="popis">
+    {all.map((rv) => (
+      <article class="review" data-kind={rv.kind} data-date={rv.date || ''} data-order={`${rv.record.slug}-${String(rv.number).padStart(4, '0')}`}>
+        <p class="kicker">Recenzija {rv.number} · <a href={`${base}zapis/${rv.record.slug}/`}>{rv.record.naslov}</a></p>
+        <h2>{rv.name} <span class="badge">{rv.kind === 'strojna' ? 'strojna' : rv.kind === 'ljudska' ? 'ljudska' : 'nepoznato'}</span></h2>
+        <dl class="meta">
+          {rv.fields.ORCID && <><dt>ORCID</dt><dd><a href={orcidUrl(rv.fields.ORCID)}>{rv.fields.ORCID}</a></dd></>}
+          {rv.fields.Operator && <><dt>Operater</dt><dd>{rv.fields.Operator}</dd></>}
+          {rv.fields.Model && <><dt>Model</dt><dd>{rv.fields.Model}</dd></>}
+          <dt>Datum</dt><dd>{rv.date ? <time datetime={rv.date}>{hrDate(rv.date)}</time> : rv.fields.Datum || '—'}</dd>
+          <dt>Izvor</dt><dd><a href={blobUrl(rv.file)}>{rv.file}</a></dd>
+          <dt>Hash zapisa</dt><dd class="hash">{rv.hash || rv.record.mdEntry?.sha256}</dd>
+        </dl>
+        <div class="prose" set:html={rv.html} />
+      </article>
+    ))}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var list = document.getElementById('popis');
+      var items = Array.prototype.slice.call(list.children);
+      var buttons = document.querySelectorAll('[data-filter]');
+      function apply(f) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+        var sorted = items.slice().sort(function (a, b) {
+          if (f === 'kronoloski') {
+            var d = (a.dataset.date || '9999').localeCompare(b.dataset.date || '9999');
+            if (d) return d;
+          }
+          return a.dataset.order.localeCompare(b.dataset.order);
+        });
+        var visible = 0;
+        sorted.forEach(function (el) {
+          var show = f === 'sve' || f === 'kronoloski' || el.dataset.kind === f;
+          el.hidden = !show;
+          if (show) visible++;
+          list.appendChild(el);
+        });
+        document.getElementById('prazno').hidden = visible > 0;
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+    })();
+  </script>
+</Base>

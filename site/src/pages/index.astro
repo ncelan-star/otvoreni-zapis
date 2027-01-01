@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCatalog, arweaveUrl, orcidUrl, hrDate } from '../lib/repo.mjs';
+const { records, cfg } = loadCatalog();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const bySeries = Object.entries(cfg.serije).map(([key, s]) => ({
+  key, ...s, items: records.filter((r) => r.serija === key).sort((a, b) => a.redni_broj - b.redni_broj),
+}));
+---
+<Base title="Katalog" current="Katalog" wide>
+  <p class="kicker">Katalog zapisa</p>
+  <h1>Otvoreni zapis</h1>
+  <p class="lead">Javni zapisi objavljeni bez uredničkog praga. Svaki zapis ima SHA-256 izvorne datoteke, trajnu kopiju na Arweaveu i javne recenzije vezane za taj hash.</p>
+  {bySeries.map((s) => (
+    <section>
+      <h2>{s.naziv}</h2>
+      {s.items.map((r) => (
+        <article class="card">
+          <p class="kicker">{s.naziv} · {r.redni_broj}. dio</p>
+          <h2><a href={`${base}zapis/${r.slug}/`}>{r.naslov}</a></h2>
+          <dl class="meta">
+            <dt>Autor</dt><dd>{r.autor}</dd>
+            <dt>ORCID</dt><dd><a href={orcidUrl(r.orcid)}>{r.orcid}</a></dd>
+            <dt>Datum</dt><dd><time datetime={r.datum}>{hrDate(r.datum)}</time></dd>
+            <dt>SHA-256</dt><dd class="hash">{r.mdEntry?.sha256 ?? 'nije u ARWEAVE.md'}</dd>
+            <dt>Arweave</dt><dd>{r.mdEntry?.id ? <a href={arweaveUrl(r.mdEntry.id)} class="hash">{r.mdEntry.id}</a> : 'nije objavljeno'}</dd>
+            <dt>Recenzije</dt><dd><a href={`${base}recenzije/`}>{r.reviews.length}</a></dd>
+          </dl>
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>

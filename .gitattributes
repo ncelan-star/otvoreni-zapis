@@ -1,0 +1,2 @@
+# Zapisi se hashiraju kao izvorni bajtovi: bez pretvorbe završetaka redaka (CRLF) pri checkoutu.
+* -text
