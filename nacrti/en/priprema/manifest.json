@@ -1,15 +1,15 @@
 {
   "nacin": "dry-run",
   "upload": "onemogućen u ovoj verziji",
-  "naslov": "Blind Trial: Turing, Wittgenstein and the Limit of the Test",
+  "naslov": "The Blind Test: Turing, Wittgenstein and the Limit of the Test",
   "izvor": "/home/user/workspace/otvoreni-zapis/nacrti/en/blind-trial.md",
   "pdf": "PDF izrađen (A4, ORCID i SHA-256 u podnožju)",
   "prethodni_sha256": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68",
   "datoteke": [
     {
       "datoteka": "blind-trial.md",
-      "velicina_b": 23798,
-      "sha256": "58078f8b1877582a750b440f40bd322ae7d2cb04cbced6724aa90c8d1dac72fd",
+      "velicina_b": 25451,
+      "sha256": "bd64d274bda778fafd7d87d5042d08c55b34a08c7440a2be3c2cfa4268d7c6dc",
       "oznake": [
         {
           "name": "App-Name",
@@ -17,7 +17,7 @@
         },
         {
           "name": "Title",
-          "value": "Blind Trial: Turing, Wittgenstein and the Limit of the Test"
+          "value": "The Blind Test: Turing, Wittgenstein and the Limit of the Test"
         },
         {
           "name": "File-Name",
@@ -33,11 +33,11 @@
         },
         {
           "name": "SHA-256",
-          "value": "58078f8b1877582a750b440f40bd322ae7d2cb04cbced6724aa90c8d1dac72fd"
+          "value": "bd64d274bda778fafd7d87d5042d08c55b34a08c7440a2be3c2cfa4268d7c6dc"
         },
         {
           "name": "File-SHA-256",
-          "value": "58078f8b1877582a750b440f40bd322ae7d2cb04cbced6724aa90c8d1dac72fd"
+          "value": "bd64d274bda778fafd7d87d5042d08c55b34a08c7440a2be3c2cfa4268d7c6dc"
         },
         {
           "name": "Source",
@@ -45,7 +45,7 @@
         },
         {
           "name": "Series",
-          "value": "Filozofija umjetne inteligencije"
+          "value": "Philosophy of Artificial Intelligence"
         },
         {
           "name": "Version",
@@ -58,13 +58,21 @@
         {
           "name": "Previous-SHA-256",
           "value": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68"
+        },
+        {
+          "name": "Previous-TX-ID",
+          "value": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U"
+        },
+        {
+          "name": "Language",
+          "value": "en"
         }
       ]
     },
     {
       "datoteka": "blind-trial.pdf",
-      "velicina_b": 67183,
-      "sha256": "48e3475728194e7a6d0e5b0e21503522eb03373481917af4c7d2ad0e74387d67",
+      "velicina_b": 64657,
+      "sha256": "06364b419cacc7e99c73ca74a2752d68b2b38d6591220880ea411487c12cce38",
       "oznake": [
         {
           "name": "App-Name",
@@ -72,7 +80,7 @@
         },
         {
           "name": "Title",
-          "value": "Blind Trial: Turing, Wittgenstein and the Limit of the Test"
+          "value": "The Blind Test: Turing, Wittgenstein and the Limit of the Test"
         },
         {
           "name": "File-Name",
@@ -88,11 +96,11 @@
         },
         {
           "name": "SHA-256",
-          "value": "58078f8b1877582a750b440f40bd322ae7d2cb04cbced6724aa90c8d1dac72fd"
+          "value": "bd64d274bda778fafd7d87d5042d08c55b34a08c7440a2be3c2cfa4268d7c6dc"
         },
         {
           "name": "File-SHA-256",
-          "value": "48e3475728194e7a6d0e5b0e21503522eb03373481917af4c7d2ad0e74387d67"
+          "value": "06364b419cacc7e99c73ca74a2752d68b2b38d6591220880ea411487c12cce38"
         },
         {
           "name": "Source",
@@ -100,7 +108,7 @@
         },
         {
           "name": "Series",
-          "value": "Filozofija umjetne inteligencije"
+          "value": "Philosophy of Artificial Intelligence"
         },
         {
           "name": "Version",
@@ -113,8 +121,18 @@
         {
           "name": "Previous-SHA-256",
           "value": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68"
+        },
+        {
+          "name": "Previous-TX-ID",
+          "value": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U"
+        },
+        {
+          "name": "Language",
+          "value": "en"
         }
       ]
     }
-  ]
+  ],
+  "prethodni_tx_id": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "jezik": "en"
 }
