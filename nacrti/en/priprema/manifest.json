@@ -1,0 +1,138 @@
+{
+  "nacin": "dry-run",
+  "upload": "onemogućen u ovoj verziji",
+  "naslov": "The Blind Test: Turing, Wittgenstein and the Limit of the Test",
+  "izvor": "/home/user/workspace/otvoreni-zapis/nacrti/en/blind-trial.md",
+  "pdf": "PDF izrađen (A4, ORCID i SHA-256 u podnožju)",
+  "prethodni_sha256": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68",
+  "datoteke": [
+    {
+      "datoteka": "blind-trial.md",
+      "velicina_b": 26689,
+      "sha256": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf",
+      "oznake": [
+        {
+          "name": "App-Name",
+          "value": "OtvoreniZapis"
+        },
+        {
+          "name": "Title",
+          "value": "The Blind Test: Turing, Wittgenstein and the Limit of the Test"
+        },
+        {
+          "name": "File-Name",
+          "value": "blind-trial.md"
+        },
+        {
+          "name": "Author",
+          "value": "Nikola Čelan"
+        },
+        {
+          "name": "ORCID",
+          "value": "0009-0001-6517-5376"
+        },
+        {
+          "name": "SHA-256",
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
+        },
+        {
+          "name": "File-SHA-256",
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
+        },
+        {
+          "name": "Source",
+          "value": "https://nikolacelan.substack.com/p/slijepa-proba-turing-wittgenstein"
+        },
+        {
+          "name": "Series",
+          "value": "Philosophy of Artificial Intelligence"
+        },
+        {
+          "name": "Version",
+          "value": "0.1-en"
+        },
+        {
+          "name": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "name": "Previous-SHA-256",
+          "value": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68"
+        },
+        {
+          "name": "Previous-TX-ID",
+          "value": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U"
+        },
+        {
+          "name": "Language",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "datoteka": "blind-trial.pdf",
+      "velicina_b": 65334,
+      "sha256": "d4ce01e9ecad5f69a64558d9cb0c6dece5e519aad166cf1a8d0ead7d43b71a7d",
+      "oznake": [
+        {
+          "name": "App-Name",
+          "value": "OtvoreniZapis"
+        },
+        {
+          "name": "Title",
+          "value": "The Blind Test: Turing, Wittgenstein and the Limit of the Test"
+        },
+        {
+          "name": "File-Name",
+          "value": "blind-trial.pdf"
+        },
+        {
+          "name": "Author",
+          "value": "Nikola Čelan"
+        },
+        {
+          "name": "ORCID",
+          "value": "0009-0001-6517-5376"
+        },
+        {
+          "name": "SHA-256",
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
+        },
+        {
+          "name": "File-SHA-256",
+          "value": "d4ce01e9ecad5f69a64558d9cb0c6dece5e519aad166cf1a8d0ead7d43b71a7d"
+        },
+        {
+          "name": "Source",
+          "value": "https://nikolacelan.substack.com/p/slijepa-proba-turing-wittgenstein"
+        },
+        {
+          "name": "Series",
+          "value": "Philosophy of Artificial Intelligence"
+        },
+        {
+          "name": "Version",
+          "value": "0.1-en"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "name": "Previous-SHA-256",
+          "value": "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68"
+        },
+        {
+          "name": "Previous-TX-ID",
+          "value": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U"
+        },
+        {
+          "name": "Language",
+          "value": "en"
+        }
+      ]
+    }
+  ],
+  "prethodni_tx_id": "KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U",
+  "jezik": "en"
+}

@@ -43,7 +43,7 @@ Ostale opcije: `--root <mapa>` (drugi korijen), `--gateway <url>`, `--timeout <s
 6. Struktura `RECENZIJE.md`: prva recenzija ima operatera, model i datum u zaglavlju, ostale popis polja `Operator`, `Model`, `Datum`, `Hash zapisa (SHA-256)`. Datoteke `RECENZIJE-*.md` moraju biti u katalogu, navesti hash zapisa u zaglavlju i nastaviti numeraciju recenzija istog zapisa.
 7. Atestacije u `atestacije/` prema shemama u `scripts/verify/schemas/`. Provjerava se struktura i veza s hashom; kriptografski potpis se ne provjerava i rezultat to navodi.
 8. `INTERVENCIJE.md` prema shemi `scripts/verify/schemas/intervencija.schema.json`.
-9. Nepromjenjivost (uz `--immutability-base`): izmjena, brisanje ili preimenovanje datoteke iz tablice `ARWEAVE.md` daje PAD; retci tablice u `ARWEAVE.md` i `INTERVENCIJE.md` moraju ostati sačuvani; raniji JSON unosi u `INTERVENCIJE.md` moraju ostati doslovno isti i istim redom; nearhivirane datoteke `RECENZIJE-*.md` dopunjavaju se samo na kraju; nova datoteka s retkom `Prethodni SHA-256: <hash>` mora upućivati na arhivirani hash.
+9. Nepromjenjivost (uz `--immutability-base`): izmjena, brisanje ili preimenovanje datoteke iz tablice `ARWEAVE.md` daje PAD; retci tablice u `ARWEAVE.md` i `INTERVENCIJE.md` moraju ostati sačuvani; raniji JSON unosi u `INTERVENCIJE.md` moraju ostati doslovno isti i istim redom; nearhivirane datoteke `RECENZIJE-*.md` dopunjavaju se samo na kraju; nova datoteka s retkom `Prethodni SHA-256: <hash>` ili `Previous SHA-256: <hash>` mora upućivati na arhivirani hash.
 
 ### Tumačenje rezultata
 
@@ -146,11 +146,13 @@ Strojna recenzija umjesto polja `ORCID` ima polja `Operator` i `Model`. Ranije r
 
 ## Nova verzija postojećeg zapisa
 
-Ispravak ili prijevod je nova datoteka (npr. `slijepa-proba-v02.md`, `slijepa-proba-en.md`) s retkom:
+Ispravak ili prijevod je nova datoteka (npr. `slijepa-proba-v02.md`, `blind-trial.md`) s retkom:
 
 ```text
 Prethodni SHA-256: 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68
 ```
+
+U engleskom tekstu redak glasi `Previous SHA-256: <hash>`. Provjera prepoznaje oba oblika.
 
 Stara datoteka i njezin redak u `ARWEAVE.md` ostaju nepromijenjeni. Nakon objave na Arweaveu nova verzija dobiva vlastiti redak u tablici, a unos u `VERZIJE.md` mijenja stanje. Provjera nepromjenjivosti u CI-ju odbija izmjenu, brisanje ili preimenovanje arhiviranih datoteka.
 
@@ -168,10 +170,27 @@ Alat:
 
 1. računa SHA-256 i veličinu izvornih bajtova Markdowna,
 2. izrađuje A4 PDF s autorom, ORCID-om i SHA-256 Markdowna u zaglavlju teksta i podnožju svake stranice,
-3. sastavlja Arweave oznake prema `ARWEAVE.md` (`App-Name`, `Title`, `File-Name`, `Author`, `ORCID`, `SHA-256`, `File-SHA-256`, `Source`, `Series`, `Version`, `Content-Type`; uz `--previous` i `Previous-SHA-256`),
+3. sastavlja Arweave oznake prema `ARWEAVE.md` (`App-Name`, `Title`, `File-Name`, `Author`, `ORCID`, `SHA-256`, `File-SHA-256`, `Source`, `Series`, `Version`, `Content-Type`; uz dodatne opcije i `Previous-SHA-256`, `Previous-TX-ID` i `Language`, vidi dolje),
 4. sprema `manifest.json`, `arweave-retci.md`, PDF i pomoćne datoteke u novu mapu `priprema/<naziv>/` (ili `--out <mapa>`).
 
-Ako izlazna mapa postoji, alat prekida rad i ne prepisuje ništa. Mapa `priprema/` je u `.gitignore`. `--execute` prekida rad s izlaznim kodom 3 i porukom da je upload onemogućen. Ostale opcije: `--title`, `--author`, `--orcid`, `--series`, `--previous <sha256>`, `--no-pdf`.
+Ako izlazna mapa postoji, alat prekida rad i ne prepisuje ništa. Mapa `priprema/` je u `.gitignore`. `--execute` prekida rad s izlaznim kodom 3 i porukom da je upload onemogućen. Ostale opcije: `--title`, `--author`, `--orcid`, `--series`, `--previous <sha256>`, `--previous-tx <ID>`, `--lang <hr|en>`, `--no-pdf`.
+
+### Jezik i veza na prethodnu verziju
+
+| Opcija | Arweave oznaka | Značenje |
+| --- | --- | --- |
+| `--lang hr` ili `--lang en` | `Language` | jezik zapisa; određuje i natpise u zaglavlju PDF-a, jezik PDF-a i naziv serije |
+| `--previous <sha256>` | `Previous-SHA-256` | SHA-256 Markdowna prethodne verzije ili izvornika |
+| `--previous-tx <ID>` | `Previous-TX-ID` | Arweave Transaction ID istog zapisa (43 znaka) |
+
+Oznaka se dodaje samo kad je opcija navedena. Bez `--lang` PDF je na hrvatskom, a oznaka `Language` izostaje. `--series` ima prednost pred nazivom serije prema jeziku. Primjer za engleski prijevod:
+
+```sh
+python scripts/prepare-record nacrti/en/blind-trial.md --lang en --version 0.1-en \
+  --source https://nikolacelan.substack.com/p/slijepa-proba-turing-wittgenstein \
+  --previous 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68 \
+  --previous-tx KwOW73YHzlECgXdWLeKBxoC72Sc5IyipAfj5IFGPa0U
+```
 
 ### Alati za PDF
 
