@@ -28,7 +28,7 @@ python scripts/verify --strict     # upozorenja daju pad
 python scripts/verify --offline --immutability-base origin/main   # nepromjenjivost prema osnovnoj grani
 ```
 
-Na Windowsu umjesto `python` može stajati `py`.
+Na Windowsu umjesto `python` može stajati `py`. Datoteka `.gitattributes` isključuje pretvorbu završetaka redaka, pa Git na Windowsu ne mijenja bajtove zapisa pri checkoutu. Klon napravljen prije te postavke osvježi naredbom `git rm --cached -r -q . && git reset --hard`.
 
 Ostale opcije: `--root <mapa>` (drugi korijen), `--gateway <url>`, `--timeout <s>` (zadano 20), `--retries <n>` (zadano 3), `--backoff <s>` (zadano 1), `--immutability-head <rev>`.
 
