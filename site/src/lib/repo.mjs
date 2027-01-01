@@ -186,7 +186,7 @@ export function loadCatalog(root = ROOT, config) {
     return {
       ...z,
       serijaNaziv: cfg.serije[z.serija]?.naziv || z.serija,
-      md, pdf, reviews, h1,
+      mdEntry: md, pdfEntry: pdf, reviews, h1,
       removed: md ? removed.has(md.sha256) : false,
       popratni: (z.popratni || []).map((n) => byName[n]).filter(Boolean),
     };

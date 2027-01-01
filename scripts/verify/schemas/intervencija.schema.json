@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ncelan-star/otvoreni-zapis/scripts/verify/schemas/intervencija.schema.json",
+  "title": "Otvoreni zapis — unos u javni zapisnik intervencija (v0.1)",
+  "description": "Izmjena pravila ili zakonsko uklanjanje (DSA, DMCA, GDPR) iz lokalnog prikaza. Za vrstu zakonsko_uklanjanje_iz_prikaza obavezni su propis i opseg lokalni_prikaz; to provjerava scripts/verify.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "datum", "vrsta", "pravna_osnova", "autor_ili_operater", "zapis_sha256", "prethodni_sha256", "opis"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "datum": {"type": "string", "format": "date"},
+    "vrsta": {"enum": ["zakonsko_uklanjanje_iz_prikaza", "vracanje_u_prikaz", "izmjena_pravila", "ispravak_prikaza"]},
+    "pravna_osnova": {"type": "string", "minLength": 3},
+    "propis": {"enum": ["DSA", "DMCA", "GDPR"]},
+    "autor_ili_operater": {"type": "string", "minLength": 2},
+    "zapis_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "prethodni_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "opseg": {"const": "lokalni_prikaz"},
+    "opis": {"type": "string", "minLength": 3},
+    "zahtjev_ref": {"type": "string"}
+  }
+}

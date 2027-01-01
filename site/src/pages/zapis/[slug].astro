@@ -12,7 +12,7 @@ const r = records.find((x) => x.slug === slug)!;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { title: h1, body } = stripH1(readText(r.markdown));
 const html = r.removed ? '' : await marked.parse(body);
-const files = [r.md, r.pdf].filter(Boolean);
+const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
 ---
 <Base title={r.naslov} current="Katalog">
   <p class="kicker">{r.serijaNaziv} · {r.redni_broj}. dio</p>
@@ -26,8 +26,8 @@ const files = [r.md, r.pdf].filter(Boolean);
     <dt>ORCID</dt><dd><a href={orcidUrl(r.orcid)}>{r.orcid}</a></dd>
     <dt>Datum</dt><dd><time datetime={r.datum}>{hrDate(r.datum)}</time></dd>
     <dt>Izvornik</dt><dd><a href={r.izvornik}>Substack</a></dd>
-    <dt>Markdown</dt><dd><a href={`${base}datoteke/${r.markdown}`} download>{r.markdown}</a> · {formatSize(r.md?.size)}</dd>
-    <dt>PDF</dt><dd><a href={`${base}datoteke/${r.pdf}`} download>{r.pdf}</a> · {formatSize(r.pdf && table.find((e) => e.name === r.pdf)?.size)}</dd>
+    <dt>Markdown</dt><dd><a href={`${base}datoteke/${r.markdown}`} download>{r.markdown}</a> · {formatSize(r.mdEntry?.size)}</dd>
+    <dt>PDF</dt><dd><a href={`${base}datoteke/${r.pdf}`} download>{r.pdf}</a> · {formatSize(r.pdfEntry?.size)}</dd>
     <dt>Recenzije</dt><dd><a href={`${base}recenzije/`}>{r.reviews.length}</a></dd>
   </dl>
 

@@ -7,6 +7,7 @@ from .local import Context, check_local
 from .history import check_history
 from .structure import check_reviews, check_attestations
 from .immutability import check_immutability
+from .interventions import check_interventions
 from .arweave import Client, check_arweave, urllib_fetcher, GATEWAY, TIMEOUT, RETRIES
 from .model import Report
 from .report import render_text, render_json
@@ -40,6 +41,7 @@ def run(args, fetcher=None) -> Report:
     rep.extend(check_local(ctx))
     rep.extend(check_reviews(ctx))
     rep.extend(check_attestations(ctx))
+    rep.extend(check_interventions(ctx))
     if args.immutability_base is not None:
         rep.extend(check_immutability(root, args.immutability_base, args.immutability_head))
     if args.no_history:

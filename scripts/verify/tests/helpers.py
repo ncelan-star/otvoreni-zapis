@@ -15,7 +15,8 @@ sys.path.insert(0, VERIFY)
 from ozverify.cli import main  # noqa: E402
 
 RECORD_FILES = ["ARWEAVE.md", "PRAVILNIK.md", "README.md", "RECENZIJE.md",
-                "slijepa-proba.md", "slijepa-proba.pdf", "specifikacija-v01.md"]
+                "slijepa-proba.md", "slijepa-proba.pdf", "specifikacija-v01.md",
+                "INTERVENCIJE.md"]
 
 
 def digest_originals():

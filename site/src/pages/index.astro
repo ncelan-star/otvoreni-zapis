@@ -22,8 +22,8 @@ const bySeries = Object.entries(cfg.serije).map(([key, s]) => ({
             <dt>Autor</dt><dd>{r.autor}</dd>
             <dt>ORCID</dt><dd><a href={orcidUrl(r.orcid)}>{r.orcid}</a></dd>
             <dt>Datum</dt><dd><time datetime={r.datum}>{hrDate(r.datum)}</time></dd>
-            <dt>SHA-256</dt><dd class="hash">{r.md?.sha256 ?? 'nije u ARWEAVE.md'}</dd>
-            <dt>Arweave</dt><dd>{r.md?.id ? <a href={arweaveUrl(r.md.id)} class="hash">{r.md.id}</a> : 'nije objavljeno'}</dd>
+            <dt>SHA-256</dt><dd class="hash">{r.mdEntry?.sha256 ?? 'nije u ARWEAVE.md'}</dd>
+            <dt>Arweave</dt><dd>{r.mdEntry?.id ? <a href={arweaveUrl(r.mdEntry.id)} class="hash">{r.mdEntry.id}</a> : 'nije objavljeno'}</dd>
             <dt>Recenzije</dt><dd><a href={`${base}recenzije/`}>{r.reviews.length}</a></dd>
           </dl>
         </article>

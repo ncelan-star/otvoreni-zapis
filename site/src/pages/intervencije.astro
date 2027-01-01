@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCatalog, hrDate, blobUrl } from '../lib/repo.mjs';
+const { interventions } = loadCatalog();
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const labels = {
+  zakonsko_uklanjanje_iz_prikaza: 'zakonsko uklanjanje iz prikaza',
+  vracanje_u_prikaz: 'vraćanje u prikaz',
+  izmjena_pravila: 'izmjena pravila',
+  ispravak_prikaza: 'ispravak prikaza',
+};
+---
+<Base title="Javni zapisnik intervencija" current="Intervencije" wide>
+  <p class="kicker">Pravilnik, pravilo 3</p>
+  <h1>Javni zapisnik intervencija</h1>
+  <p class="lead">Izmjene pravila i zakonska uklanjanja iz lokalnog prikaza (DSA, DMCA, GDPR), s datumom, pravnom osnovom i hashom zapisa. Uklanjanje iz prikaza ne briše trajni zapis na Arweaveu.</p>
+  <p class="note">Izvor: <a href={blobUrl('INTERVENCIJE.md')}>INTERVENCIJE.md</a> · <a href={`${base}datoteke/INTERVENCIJE.md`} download>izvorna datoteka</a> · format i JSON shema opisani su u istoj datoteci.</p>
+  {interventions.length === 0
+    ? <p>Nema upisanih intervencija.</p>
+    : (
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Datum</th><th>Vrsta</th><th>Pravna osnova</th><th>Autor ili operater</th><th>Hash zapisa</th><th>Prethodni hash</th><th>Opis</th></tr></thead>
+          <tbody>
+            {interventions.map((x) => (
+              <tr>
+                <td>{x.id}</td><td>{hrDate(x.datum)}</td><td>{labels[x.vrsta] || x.vrsta}</td>
+                <td>{x.pravna_osnova}{x.propis ? ` (${x.propis})` : ''}</td><td>{x.autor_ili_operater}</td>
+                <td class="hash">{x.zapis_sha256}</td><td class="hash">{x.prethodni_sha256 || '—'}</td><td>{x.opis}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+</Base>

@@ -43,3 +43,15 @@ test('stranica zapisa sadrži ORCID, Substack, 5 Arweave poveznica i provjeru', 
   assert.match(html, /data-expected="0712aaaa/);
   assert.match(html, /data-expected="e399f3c6/);
 });
+
+test('stranice recenzija, pravilnika, specifikacije i intervencija postoje', { skip: !built }, () => {
+  const rec = readFileSync(path.join(DIST, 'recenzije', 'index.html'), 'utf8');
+  for (const f of ['Sve', 'Ljudske', 'Strojne', 'Kronološki']) assert.match(rec, new RegExp(f));
+  assert.equal((rec.match(/data-kind="strojna"/g) || []).length, 3);
+  const spec = readFileSync(path.join(DIST, 'specifikacija', 'index.html'), 'utf8');
+  assert.doesNotMatch(spec, /page_last_edited_at/);
+  assert.match(spec, /specifikacija-v01\.md/);
+  const iv = readFileSync(path.join(DIST, 'intervencije', 'index.html'), 'utf8');
+  assert.match(iv, /Javni zapisnik intervencija/);
+  assert.ok(existsSync(path.join(DIST, 'pravilnik', 'index.html')));
+});
