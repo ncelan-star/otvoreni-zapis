@@ -28,7 +28,7 @@ Prethodni SHA-256: 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9b
 | crna kutija | black box | Ustaljen termin. |
 | sandbox na izlazu / na volumenu | sandbox at the output / on volume | Engleski čitatelj očekuje izolirano izvođenje koda. |
 | uzmak | withdrawal | Objašnjenje u glosaru autorovo je. |
-| digitalni larpurlartizam | digital *l'art pour l'art* | Objašnjenje „digital production pursued for its own sake” prijedlog je prevoditelja; autor ga treba potvrditi. |
+| digitalni larpurlartizam | digital *l'art pour l'art* | Autorovo objašnjenje: „the refusal to use beauty as a means to an end, even when it can be produced freely”. |
 
 Ostali stalni izbori: raspodjela sudova = distribution of judgements; postavka = set-up; funkcija prijenosa = transfer function; uhvatiti za potez = hold to a move; granica = limit.
 
@@ -40,29 +40,29 @@ Ostali stalni izbori: raspodjela sudova = distribution of judgements; postavka =
 4. **Autorsko pravo.** Vidi odluku 4.
 5. **§43 i §201.** Autorove hrvatske parafraze zamijenjene su Anscombeinim tekstom.
 6. **„He does not know his name.”** „Their” je usklađeno s „him” u prethodnoj rečenici.
-7. **Tractatus.** Završna rečenica odlomka slijedi Ogdenov prijevod.
+7. **Turing i solipsizam.** Autor je proširio odlomak: dodani su tijek prigovora, „polite convention” i stranica navoda (str. 447).
+8. **Tractatus.** Završna rečenica odlomka slijedi Ogdenov prijevod.
 
 Hrvatski arhivirani izvornik zadržava raniji redoslijed navoda sa str. 217, raniji datum watermarka i širu tvrdnju o autorskom pravu. Ispravci za hrvatsku verziju mogu ući u planiranu v0.2.
 
 ## Provjera izvora
 
-Uspoređeno s tekstom izvora: Turing 1950.; *Philosophical Investigations* §§43, 67, 201, 202 (neslužbeni digitalni prijepis izdanja Macmillan 1958.); predavanja 1939., str. 217 (sken izdanja Harvester 1976.); *Tractatus*, Ogden; dartmouthski prijedlog; ALPAC; Lighthill; Ashby, pogl. 6, str. 86; Wiener 1961., str. x–xi, bilj. 1; U.S. Copyright Office, 2. dio; *Thaler v. Perlmutter*; amandman I-1358 i glasanje br. 9759.
+Uspoređeno s tekstom izvora: Turing 1950.; *Philosophical Investigations* §§43, 67, 201, 202 (digitalni prijepis izdanja Macmillan 1958.; autor navodi izdanje Blackwell 1967., otisak 1986.); predavanja 1939., str. 217 (sken izdanja Harvester 1976.); *Tractatus*, Ogden; dartmouthski prijedlog; ALPAC; Lighthill; Ashby, pogl. 6, str. 86; Wiener 1961., str. x–xi, bilj. 1; U.S. Copyright Office, 2. dio; *Thaler v. Perlmutter*; amandman I-1358 i glasanje br. 9759.
 
-Watermark: Anthropicova stranica potvrđuje oznake na starijim modelima i navodi da tekst nastao prije podrške ne mora nositi oznaku. Datume od listopada do studenoga daje isitwatermarked.com (2. listopada, 3. i 16. studenoga). Isti izvor cijelo uvođenje smješta između kolovoza i studenoga, a za Opus 5 ne navodi datum.
+Watermark: Anthropicova stranica potvrđuje oznake na starijim modelima i navodi da tekst nastao prije podrške ne mora nositi oznaku. Arhivirana Anthropicova stranica za pomoć pokazuje oznake teksta na modelima Fable 5, Opus 4.8 i Sonnet 5 u snimci od 1. listopada 2026.; Anthropicove bilješke o izdanjima bilježe sljedeće modele 3. i 16. studenoga 2026.
 
-### Još provjeriti u tiskanom izdanju
+**Otvoreno:** ista snimka prikazuje i stariji model Opus 5 kao označen, i to bez napomene o uvođenju u tijeku. Uvođenje je zato vjerojatno počelo prije listopada. Esej zadržava „between October and November 2026”; točnija bi bila formulacija „by November 2026”.
 
-- [ ] *Philosophical Investigations*, §43 (Anscombe)
-- [ ] *Philosophical Investigations*, §67 (Anscombe); istom prilikom §201 i §202
-- [ ] *Remarks on the Philosophy of Psychology* I, §1096: tekst je potvrđen samo posredno, kod Lupacchini. U eseju stoji [to be verified].
+### Provjereno u izdanjima (prema autorovoj provjeri)
+
+- [x] *Philosophical Investigations*, §§43, 67, 201, 202 (Anscombe, Blackwell 1967, otisak 1986.): str. 20e, 32e, 81e.
+- [x] *Remarks on the Philosophy of Psychology* I, §1096: potvrđeno kod Floyd, Copelanda i Rapaporta (str. 191e); u eseju ispravljeno u ‘Machines’.
 
 ## Prije objave
 
-- `CONTRIBUTING.md` traži da datoteka prijevoda sadrži redak `Prethodni SHA-256: <hash>`. Redak je prema autorovoj uputi uklonjen iz eseja i nalazi se ovdje. Oznaka `Previous-SHA-256` čuva vezu na Arweaveu, a za objavljenu datoteku treba odlučiti hoće li se redak vratiti.
-- `VERZIJE.md` predviđa naziv `slijepa-proba-en.md`.
-- `ARWEAVE.md` ne definira oznake za jezik i prethodni TX ID. Alat rabi `Language` i `Previous-TX-ID`, po uzoru na `Previous-SHA-256`.
+- Redak `Previous SHA-256` nalazi se na kraju eseja, iza napomene o prijevodu. Provjera nepromjenjivosti prepoznaje ga.
+- Oznake `Language` i `Previous-TX-ID` opisane su u `CONTRIBUTING.md`. Arhivirani `ARWEAVE.md` ostaje nepromijenjen.
 - Engleski naziv serije u oznaci `Series` traži odgovarajući unos u `site/src/zapisi.json` kad se zapis doda u katalog.
-- `CONTRIBUTING.md` još ne opisuje opcije `--lang` i `--previous-tx`; opisuje ih `--help`.
 - Oznaka `Source` upućuje na hrvatski izvornik na Substacku.
 - Svaka izmjena eseja mijenja njegov SHA-256, pa pripremu tada treba ponoviti.
 - Mapa `priprema/` je u `.gitignore` i ovdje je izričito dodana u Git.
