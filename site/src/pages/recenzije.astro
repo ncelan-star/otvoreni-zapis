@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { marked } from 'marked';
 import { loadCatalog, hrDate, blobUrl, orcidUrl } from '../lib/repo.mjs';
-const { records } = loadCatalog();
+const { records, removedFiles } = loadCatalog();
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const all = [];
 for (const r of records) {
@@ -10,6 +10,7 @@ for (const r of records) {
     all.push({ ...rv, record: r, html: await marked.parse(rv.body) });
   }
 }
+const reviewFiles = [...new Set(records.flatMap((r) => r.reviewFiles))].filter((n) => !removedFiles.has(n));
 const human = all.filter((x) => x.kind === 'ljudska').length;
 const machine = all.filter((x) => x.kind === 'strojna').length;
 ---
@@ -17,7 +18,7 @@ const machine = all.filter((x) => x.kind === 'strojna').length;
   <p class="kicker">Recenzije</p>
   <h1>Recenzije zapisa</h1>
   <p class="lead">Recenzije su vezane za SHA-256 zapisa. Ljudska recenzija nosi ORCID recenzenta. Strojna recenzija nosi imenovanog operatera, model i datum.</p>
-  <p class="note">Ukupno {all.length}: ljudskih {human}, strojnih {machine}. Recenzije su potpisane imenom u tekstu <a href={blobUrl('RECENZIJE.md')}>RECENZIJE.md</a>; kriptografske atestacije (EAS ili Nostr NIP-32) još nisu priložene.</p>
+  <p class="note">Ukupno {all.length}: ljudskih {human}, strojnih {machine}. Recenzije su potpisane imenom u tekstu; kriptografski potpisi se ovdje ne provjeravaju. Izvorne datoteke: {reviewFiles.map((n, i) => <>{i > 0 && ', '}<a href={blobUrl(n)}>{n}</a></>)}.</p>
 
   <div class="filters" role="group" aria-label="Filtar recenzija">
     <button type="button" data-filter="sve" aria-pressed="true">Sve ({all.length})</button>
@@ -37,6 +38,7 @@ const machine = all.filter((x) => x.kind === 'strojna').length;
           {rv.fields.Operator && <><dt>Operater</dt><dd>{rv.fields.Operator}</dd></>}
           {rv.fields.Model && <><dt>Model</dt><dd>{rv.fields.Model}</dd></>}
           <dt>Datum</dt><dd>{rv.date ? <time datetime={rv.date}>{hrDate(rv.date)}</time> : rv.fields.Datum || '—'}</dd>
+          <dt>Izvor</dt><dd><a href={blobUrl(rv.file)}>{rv.file}</a></dd>
           <dt>Hash zapisa</dt><dd class="hash">{rv.hash || rv.record.mdEntry?.sha256}</dd>
         </dl>
         <div class="prose" set:html={rv.html} />

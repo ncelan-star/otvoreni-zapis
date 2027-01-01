@@ -7,12 +7,13 @@ export function getStaticPaths() {
   return loadCatalog().records.map((r) => ({ params: { slug: r.slug } }));
 }
 const { slug } = Astro.params;
-const { records, table } = loadCatalog();
+const { records } = loadCatalog();
 const r = records.find((x) => x.slug === slug)!;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { title: h1, body } = stripH1(readText(r.markdown));
 const html = r.removed ? '' : await marked.parse(body);
 const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
+const arweave = [...files, ...r.popratni];
 ---
 <Base title={r.naslov} current="Katalog">
   <p class="kicker">{r.serijaNaziv} · {r.redni_broj}. dio</p>
@@ -26,12 +27,12 @@ const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
     <dt>ORCID</dt><dd><a href={orcidUrl(r.orcid)}>{r.orcid}</a></dd>
     <dt>Datum</dt><dd><time datetime={r.datum}>{hrDate(r.datum)}</time></dd>
     <dt>Izvornik</dt><dd><a href={r.izvornik}>Substack</a></dd>
-    <dt>Markdown</dt><dd><a href={`${base}datoteke/${r.markdown}`} download>{r.markdown}</a> · {formatSize(r.mdEntry?.size)}</dd>
-    <dt>PDF</dt><dd><a href={`${base}datoteke/${r.pdf}`} download>{r.pdf}</a> · {formatSize(r.pdfEntry?.size)}</dd>
+    <dt>Markdown</dt><dd>{r.removed ? `${r.markdown} (uklonjeno iz prikaza)` : <a href={`${base}datoteke/${r.markdown}`} download>{r.markdown}</a>} · {formatSize(r.mdEntry?.size)}</dd>
+    <dt>PDF</dt><dd>{r.removed ? `${r.pdf} (uklonjeno iz prikaza)` : <a href={`${base}datoteke/${r.pdf}`} download>{r.pdf}</a>} · {formatSize(r.pdfEntry?.size)}</dd>
     <dt>Recenzije</dt><dd><a href={`${base}recenzije/`}>{r.reviews.length}</a></dd>
   </dl>
 
-  <section aria-labelledby="provjera">
+  {!r.removed && <section aria-labelledby="provjera">
     <h2 id="provjera">Provjera u pregledniku</h2>
     <p class="status">Preglednik preuzima datoteke s ove stranice i računa SHA-256 preko Web Crypto API-ja. Svaka datoteka uspoređuje se s vlastitim hashom iz <code>ARWEAVE.md</code>.</p>
     <button type="button" id="provjeri">Provjeri Markdown i PDF</button>
@@ -44,7 +45,7 @@ const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
         </div>
       ))}
     </div>
-  </section>
+  </section>}
 
   <section aria-labelledby="arweave">
     <h2 id="arweave">Arweave zapisi</h2>
@@ -52,7 +53,7 @@ const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
       <table>
         <thead><tr><th>Datoteka</th><th>Veličina</th><th>Transaction ID</th></tr></thead>
         <tbody>
-          {table.map((e) => (
+          {arweave.map((e) => (
             <tr><td><code>{e.name}</code></td><td>{formatSize(e.size)}</td><td><a class="hash" href={arweaveUrl(e.id)}>{e.id}</a></td></tr>
           ))}
         </tbody>
@@ -63,12 +64,13 @@ const files = [r.mdEntry, r.pdfEntry].filter(Boolean);
 
   <h2>Tekst</h2>
   {r.removed
-    ? <p class="note">Tekst je uklonjen iz lokalnog prikaza na temelju zakonskog zahtjeva. Zapis i hash ostaju u <a href={`${base}intervencije/`}>javnom zapisniku intervencija</a>.</p>
+    ? <p class="note">Tekst i datoteke za preuzimanje uklonjeni su iz lokalnog prikaza na temelju zakonskog zahtjeva. Podaci o uklanjanju i hash nalaze se u <a href={`${base}intervencije/`}>javnom zapisniku intervencija</a>.</p>
     : <article class="prose" set:html={html} />}
 
   <script is:inline>
     (function () {
       var btn = document.getElementById('provjeri');
+      if (!btn) return;
       function hex(buf) {
         return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
       }

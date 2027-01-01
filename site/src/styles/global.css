@@ -59,6 +59,8 @@ th, td { text-align: left; border-bottom: 1px solid var(--rule); padding: 0.45re
 .note { font-family: var(--sans); font-size: 0.88rem; border-left: 3px solid var(--rule); padding: 0.5rem 0.9rem; color: var(--muted); }
 .status { font-family: var(--sans); font-size: 0.88rem; }
 .status .ok { color: var(--ok); font-weight: 600; }
+.status .out { overflow-wrap: anywhere; min-width: 0; }
+.prose { overflow-wrap: anywhere; }
 .status .bad { color: var(--bad); font-weight: 600; }
 .verify-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; margin: 0.4rem 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }

@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const SITE_DIR = path.resolve(HERE, '..', '..');
+// Astro pri buildu premješta module u izlaznu mapu, pa astro.config.mjs zadaje stvarni korijen stranice.
+export const SITE_DIR = process.env.OZ_SITE_DIR || path.resolve(HERE, '..', '..');
 export const ROOT = process.env.OZ_ROOT ? path.resolve(process.env.OZ_ROOT) : path.resolve(SITE_DIR, '..');
 
 export const GITHUB = 'https://github.com/ncelan-star/otvoreni-zapis';
@@ -164,10 +165,19 @@ export function parseInterventions(text) {
   if (idx === -1) return out;
   const re = /```json\n([\s\S]*?)```/g;
   let m;
-  while ((m = re.exec(text.slice(idx)))) {
-    try { out.push(JSON.parse(m[1])); } catch { out.push({ neispravno: true }); }
-  }
+  // Neispravan unos prekida build: inače bi uklonjeni zapis mogao ostati u prikazu.
+  while ((m = re.exec(text.slice(idx)))) out.push(JSON.parse(m[1]));
   return out;
+}
+
+// Hashovi trenutačno uklonjeni iz prikaza: za svaki hash vrijedi posljednje uklanjanje ili vraćanje.
+export function removedHashes(interventions) {
+  const removed = new Set();
+  for (const x of interventions) {
+    if (x.vrsta === 'zakonsko_uklanjanje_iz_prikaza') removed.add(x.zapis_sha256);
+    else if (x.vrsta === 'vracanje_u_prikaz') removed.delete(x.zapis_sha256);
+  }
+  return removed;
 }
 
 export function loadCatalog(root = ROOT, config) {
@@ -176,20 +186,31 @@ export function loadCatalog(root = ROOT, config) {
   const table = parseTable(arweaveText);
   const byName = Object.fromEntries(table.map((e) => [e.name, e]));
   const interventions = exists('INTERVENCIJE.md', root) ? parseInterventions(readText('INTERVENCIJE.md', root)) : [];
-  const removed = new Set(interventions.filter((x) => x.vrsta === 'zakonsko_uklanjanje_iz_prikaza').map((x) => x.zapis_sha256));
+  const hashes = removedHashes(interventions);
+  const fileRemoved = (name) => hashes.size > 0 && exists(name, root) && hashes.has(sha256(readBytes(name, root)));
+  const removedFiles = new Set();
   const records = cfg.zapisi.map((z) => {
     const md = byName[z.markdown] || null;
     const pdf = byName[z.pdf] || null;
-    const reviewsText = z.recenzije && exists(z.recenzije, root) ? readText(z.recenzije, root) : '';
-    const reviews = reviewsText ? parseReviews(reviewsText) : [];
+    // Markdown i PDF isti su tekst: uklanjanje jednoga skriva oba.
+    const removed = fileRemoved(z.markdown) || fileRemoved(z.pdf);
+    if (removed) { removedFiles.add(z.markdown); removedFiles.add(z.pdf); }
+    const reviewFiles = [z.recenzije || []].flat();
+    for (const n of reviewFiles) if (fileRemoved(n)) removedFiles.add(n);
+    const reviews = reviewFiles.filter((n) => !removedFiles.has(n))
+      .flatMap((n) => parseReviews(readText(n, root)).map((rv) => ({ ...rv, file: n })));
     const h1 = exists(z.markdown, root) ? stripH1(readText(z.markdown, root)).title : null;
     return {
       ...z,
       serijaNaziv: cfg.serije[z.serija]?.naziv || z.serija,
       mdEntry: md, pdfEntry: pdf, reviews, h1,
-      removed: md ? removed.has(md.sha256) : false,
+      removed, reviewFiles,
       popratni: (z.popratni || []).map((n) => byName[n]).filter(Boolean),
     };
   });
-  return { cfg, table, tags: parseTags(arweaveText), records, interventions };
+  for (const e of table) if (fileRemoved(e.name)) removedFiles.add(e.name);
+  const downloads = new Set([...table.map((e) => e.name), ...records.flatMap((r) => r.reviewFiles),
+    'INTERVENCIJE.md', 'VERZIJE.md']);
+  const files = [...downloads].filter((n) => exists(n, root) && !removedFiles.has(n));
+  return { cfg, table, tags: parseTags(arweaveText), records, interventions, removedFiles, files };
 }

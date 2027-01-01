@@ -13,6 +13,7 @@ Upute za provjeru zapisa, lokalni pregled stranice i dodavanje novih zapisa. Pos
 | `atestacije/` | buduće atestacije EAS i Nostr NIP-32 |
 | `INTERVENCIJE.md` | javni zapisnik intervencija |
 | `VERZIJE.md` | popis planiranih verzija |
+| `RECENZIJE-slijepa-proba.md` | nove recenzije prvog eseja, od broja 4 |
 
 ## Provjera zapisa
 
@@ -38,11 +39,11 @@ Ostale opcije: `--root <mapa>` (drugi korijen), `--gateway <url>`, `--timeout <s
 2. Hashovi u `RECENZIJE.md` i `PRAVILNIK.md` prema stvarnim datotekama. `RECENZIJE.md` navodi samo hash Markdowna; hash PDF-a ispisuje se kao „nije naveden”.
 3. Git povijest: ranije verzije `ARWEAVE.md` i `RECENZIJE.md`. Razlika u starom commitu je UPOZORENJE s oznakom commita; razlika u trenutačnom zapisu je PAD. Plitki klon ili izostanak Gita daje upozorenje.
 4. Naslovi eseja u zapisima i ostaci izvoza u `specifikacija-v01.md` (upozorenja).
-5. Arweave (mreža): potvrda u bloku preko javnog GraphQL-a (`block.height`) ili `/tx/<ID>/status` kad vrati 200; preuzeti sadržaj s `https://arweave.net/<ID>` i njegov SHA-256 prema `ARWEAVE.md` i lokalnoj datoteci; oznake `File-Name`, `File-SHA-256`, `SHA-256` (hash Markdowna eseja), `Title` i ostale iz `ARWEAVE.md`; adresa potpisnika.
-6. Struktura `RECENZIJE.md`: prva recenzija ima operatera, model i datum u zaglavlju, ostale popis polja `Operator`, `Model`, `Datum`, `Hash zapisa (SHA-256)`.
+5. Arweave (mreža): potvrda u bloku preko javnog GraphQL-a (`block.height`) ili `/tx/<ID>/status` kad vrati 200; preuzeti sadržaj s `https://arweave.net/<ID>` i njegov SHA-256 prema `ARWEAVE.md` i lokalnoj datoteci; oznake `File-Name`, `File-SHA-256`, `SHA-256` (hash Markdowna eseja), `Title` i ostale iz `ARWEAVE.md`; adresa potpisnika. Oznake prvog eseja uspoređuju se s `ARWEAVE.md`. Za ostale eseje `SHA-256` dolazi iz vlastitog retka Markdowna u tablici, a `Source`, `Title`, autor, ORCID, serija i verzija iz `site/src/zapisi.json`. Zapis koji nije u katalogu daje NEPROVJERENO.
+6. Struktura `RECENZIJE.md`: prva recenzija ima operatera, model i datum u zaglavlju, ostale popis polja `Operator`, `Model`, `Datum`, `Hash zapisa (SHA-256)`. Datoteke `RECENZIJE-*.md` moraju biti u katalogu, navesti hash zapisa u zaglavlju i nastaviti numeraciju recenzija istog zapisa.
 7. Atestacije u `atestacije/` prema shemama u `scripts/verify/schemas/`. Provjerava se struktura i veza s hashom; kriptografski potpis se ne provjerava i rezultat to navodi.
 8. `INTERVENCIJE.md` prema shemi `scripts/verify/schemas/intervencija.schema.json`.
-9. Nepromjenjivost (uz `--immutability-base`): izmjena, brisanje ili preimenovanje datoteke iz tablice `ARWEAVE.md` daje PAD; `ARWEAVE.md` i `INTERVENCIJE.md` smiju se samo dopunjavati; nova datoteka s retkom `Prethodni SHA-256: <hash>` mora upućivati na arhivirani hash.
+9. Nepromjenjivost (uz `--immutability-base`): izmjena, brisanje ili preimenovanje datoteke iz tablice `ARWEAVE.md` daje PAD; retci tablice u `ARWEAVE.md` i `INTERVENCIJE.md` moraju ostati sačuvani; raniji JSON unosi u `INTERVENCIJE.md` moraju ostati doslovno isti i istim redom; nearhivirane datoteke `RECENZIJE-*.md` dopunjavaju se samo na kraju; nova datoteka s retkom `Prethodni SHA-256: <hash>` mora upućivati na arhivirani hash.
 
 ### Tumačenje rezultata
 
@@ -73,7 +74,7 @@ Testovi rade nad privremenim kopijama i lažnim mrežnim odgovorima; izvorne dat
 
 ## Lokalni pregled stranice
 
-Potreban je Node.js 20 ili noviji.
+Potreban je Node.js 22.23.4 ili noviji. Stranica koristi Astro 7. Polje `overrides` u `site/package.json` podiže neizravne ovisnosti `domutils`, `css-select` i `css-what` na verzije bez poznatih ranjivosti; može se ukloniti kad ih `svgo` sam podigne. Stanje provjerava `npm audit`.
 
 ```sh
 cd site
@@ -118,14 +119,30 @@ Za Cloudflare Pages: korijenska mapa `site`, naredba `npm ci && npm run build`, 
      "orcid": "0009-0001-6517-5376",
      "datum": "2027-01-31",
      "izvornik": "https://nikolacelan.substack.com/p/...",
-     "recenzije": "RECENZIJE-drugi-esej.md",
+     "verzija": "0.1",
+     "recenzije": ["RECENZIJE-drugi-esej.md"],
      "popratni": []
    }
    ```
 
    Nova serija dodaje se u `serije` s ključem, nazivom i opisom.
-5. Recenzije drugog eseja idu u zasebnu datoteku u istom formatu kao `RECENZIJE.md`.
+5. Recenzije drugog eseja idu u zasebnu datoteku `RECENZIJE-drugi-esej.md` s istim zaglavljem kao `RECENZIJE-slijepa-proba.md`; numeracija počinje od 1. Format je opisan u odjeljku „Dodavanje recenzije”.
 6. Pokreni `python scripts/verify --offline`, `npm run build` i `npm test`.
+
+## Dodavanje recenzije
+
+`RECENZIJE.md` je arhiviran i ne mijenja se. Nova recenzija prvog eseja dopisuje se na kraj datoteke `RECENZIJE-slijepa-proba.md`, sa sljedećim brojem:
+
+```text
+## Recenzija 4 — Ime recenzenta
+- **ORCID:** 0000-0000-0000-0000
+- **Datum:** 2027-01-31
+- **Hash zapisa (SHA-256):** `0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68`
+
+Tekst recenzije.
+```
+
+Strojna recenzija umjesto polja `ORCID` ima polja `Operator` i `Model`. Ranije recenzije u datoteci ne mijenjaju se. Kad se datoteka objavi na Arweaveu i upiše u tablicu u `ARWEAVE.md`, postaje arhivirani zapis: dodaj je u `popratni` u katalogu, a sljedeće recenzije idu u novu datoteku koju dodaješ na kraj popisa `recenzije`.
 
 ## Nova verzija postojećeg zapisa
 
@@ -177,6 +194,8 @@ PDF koji izradi WeasyPrint sprema objekte u komprimirane tokove (`/ObjStm`). `sc
 Testovi: `python -m unittest discover -s scripts/prepare-record/tests -t scripts/prepare-record/tests -v` (test PDF-a preskače se ako alati nisu instalirani).
 
 ## Atestacije i intervencije
+
+Unos `zakonsko_uklanjanje_iz_prikaza` s hashom Markdowna ili PDF-a eseja uklanja sa stranice tekst i obje datoteke za preuzimanje. Isto vrijedi za ostale zapise s vlastitim hashom. Unos `vracanje_u_prikaz` s istim hashom vraća prikaz; za svaki hash vrijedi posljednji unos. Promjena se vidi nakon novog builda i postavljanja stranice. Kopije u Git repozitoriju i na Arweaveu ostaju.
 
 Format atestacija opisan je u `atestacije/README.md`, a format unosa u zapisnik intervencija u `INTERVENCIJE.md`. Na trajni zapis ne idu osobni podaci trećih osoba.
 

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { SITE_DIR, ROOT, parseTable } from '../src/lib/repo.mjs';
+import { SITE_DIR, ROOT, loadCatalog } from '../src/lib/repo.mjs';
 
 const DIST = path.join(SITE_DIR, 'dist');
 const built = existsSync(path.join(DIST, 'index.html'));
@@ -17,10 +17,11 @@ function walk(dir) {
 }
 
 test('datoteke u buildu identične su izvornima bajt po bajt', { skip: !built }, () => {
-  for (const e of parseTable(readFileSync(path.join(ROOT, 'ARWEAVE.md'), 'utf8'))) {
-    const p = path.join(DIST, 'datoteke', e.name);
-    assert.ok(existsSync(p), e.name);
-    assert.equal(createHash('sha256').update(readFileSync(p)).digest('hex'), e.sha256, e.name);
+  const { files } = loadCatalog();
+  assert.deepEqual(readdirSync(path.join(DIST, 'datoteke')).sort(), [...files].sort());
+  for (const n of files) {
+    const hash = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+    assert.equal(hash(path.join(DIST, 'datoteke', n)), hash(path.join(ROOT, n)), n);
   }
 });
 
@@ -39,6 +40,7 @@ test('stranica zapisa sadrži ORCID, Substack, 5 Arweave poveznica i provjeru', 
   assert.match(html, /nikolacelan\.substack\.com\/p\/slijepa-proba-turing-wittgenstein/);
   const ids = new Set([...html.matchAll(/https:\/\/arweave\.net\/([A-Za-z0-9_-]{43})/g)].map((m) => m[1]));
   assert.equal(ids.size, 5);
+  if (loadCatalog().records.find((r) => r.slug === 'slijepa-proba').removed) return;
   assert.match(html, /crypto\.subtle\.digest/);
   assert.match(html, /data-expected="0712aaaa/);
   assert.match(html, /data-expected="e399f3c6/);
@@ -47,7 +49,8 @@ test('stranica zapisa sadrži ORCID, Substack, 5 Arweave poveznica i provjeru', 
 test('stranice recenzija, pravilnika, specifikacije i intervencija postoje', { skip: !built }, () => {
   const rec = readFileSync(path.join(DIST, 'recenzije', 'index.html'), 'utf8');
   for (const f of ['Sve', 'Ljudske', 'Strojne', 'Kronološki']) assert.match(rec, new RegExp(f));
-  assert.equal((rec.match(/data-kind="strojna"/g) || []).length, 3);
+  const all = loadCatalog().records.flatMap((r) => r.reviews);
+  assert.equal((rec.match(/data-kind="strojna"/g) || []).length, all.filter((r) => r.kind === 'strojna').length);
   const spec = readFileSync(path.join(DIST, 'specifikacija', 'index.html'), 'utf8');
   assert.doesNotMatch(spec, /page_last_edited_at/);
   assert.match(spec, /specifikacija-v01\.md/);

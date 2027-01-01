@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  ROOT, parseTable, parseTags, parseReviews, cleanSpec, loadCatalog, parseInterventions, isoDate, formatSize,
+  ROOT, parseTable, parseTags, parseReviews, cleanSpec, loadCatalog, parseInterventions, removedHashes, isoDate, formatSize,
 } from '../src/lib/repo.mjs';
 
 const read = (n) => readFileSync(path.join(ROOT, n), 'utf8');
@@ -50,7 +50,8 @@ test('katalog: prvi zapis serije s brojem recenzija', () => {
   const { records } = loadCatalog();
   const r = records.find((x) => x.slug === 'slijepa-proba');
   assert.equal(r.serijaNaziv, 'Filozofija umjetne inteligencije');
-  assert.equal(r.reviews.length, 3);
+  assert.ok(r.reviews.length >= 3);
+  assert.deepEqual(r.reviewFiles, ['RECENZIJE.md', 'RECENZIJE-slijepa-proba.md']);
   assert.equal(r.orcid, '0009-0001-6517-5376');
 });
 
@@ -62,4 +63,17 @@ test('datumi i veličine', () => {
 test('evidencija intervencija: JSON blokovi u odjeljku Evidencija', () => {
   const t = '# X\n```json\n{"a":1}\n```\n## Evidencija\n```json\n{"vrsta":"izmjena_pravila"}\n```\n';
   assert.deepEqual(parseInterventions(t), [{ vrsta: 'izmjena_pravila' }]);
+});
+
+test('neispravan unos u evidenciji prekida čitanje', () => {
+  assert.throws(() => parseInterventions('## Evidencija\n```json\n{\n```\n'));
+});
+
+test('uklanjanje, vraćanje i ponovno uklanjanje: vrijedi posljednji unos za hash', () => {
+  const off = { vrsta: 'zakonsko_uklanjanje_iz_prikaza', zapis_sha256: 'a' };
+  const on = { vrsta: 'vracanje_u_prikaz', zapis_sha256: 'a' };
+  assert.deepEqual([...removedHashes([off])], ['a']);
+  assert.deepEqual([...removedHashes([off, on])], []);
+  assert.deepEqual([...removedHashes([off, on, off])], ['a']);
+  assert.deepEqual([...removedHashes([off, { ...on, zapis_sha256: 'b' }])], ['a']);
 });
