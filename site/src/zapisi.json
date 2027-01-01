@@ -1,0 +1,24 @@
+{
+  "serije": {
+    "filozofija-ai": {
+      "naziv": "Filozofija umjetne inteligencije",
+      "opis": "Serija eseja Nikole Čelana. Svaki dio može se čitati zasebno."
+    }
+  },
+  "zapisi": [
+    {
+      "slug": "slijepa-proba",
+      "serija": "filozofija-ai",
+      "redni_broj": 1,
+      "naslov": "Slijepa proba: Turing, Wittgenstein i granica testa",
+      "markdown": "slijepa-proba.md",
+      "pdf": "slijepa-proba.pdf",
+      "autor": "Nikola Čelan",
+      "orcid": "0009-0001-6517-5376",
+      "datum": "2026-12-27",
+      "izvornik": "https://nikolacelan.substack.com/p/slijepa-proba-turing-wittgenstein",
+      "recenzije": "RECENZIJE.md",
+      "popratni": ["PRAVILNIK.md", "specifikacija-v01.md", "RECENZIJE.md"]
+    }
+  ]
+}
