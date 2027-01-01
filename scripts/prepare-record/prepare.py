@@ -23,6 +23,20 @@ DEFAULTS = {
     "series": "Filozofija umjetne inteligencije",
     "version": "0.1",
 }
+# Natpisi u PDF-u i naziv serije prema jeziku zapisa (--lang).
+LANGS = {
+    "hr": {
+        "series": DEFAULTS["series"],
+        "version": "verzija",
+        "md_hash": "SHA-256 izvornog Markdowna",
+    },
+    "en": {
+        "series": "Philosophy of Artificial Intelligence",
+        "version": "version",
+        "md_hash": "SHA-256 of the source Markdown",
+    },
+}
+DEFAULT_LANG = "hr"
 EXIT_OK, EXIT_ERR, EXIT_UPLOAD_DISABLED = 0, 1, 3
 
 CSS = """@page {
@@ -72,6 +86,10 @@ def build_tags(args, file_name, content_type, md_hash, file_hash):
     tags += [("Series", args.series), ("Version", args.version), ("Content-Type", content_type)]
     if args.previous:
         tags.append(("Previous-SHA-256", args.previous))
+    if args.previous_tx:
+        tags.append(("Previous-TX-ID", args.previous_tx))
+    if args.lang:
+        tags.append(("Language", args.lang))
     return [{"name": k, "value": v} for k, v in tags]
 
 
@@ -93,19 +111,21 @@ def make_pdf(md_path, out_pdf, workdir, args, md_hash):
     if not pandoc or not weasy:
         missing = [n for n, p in (("pandoc", pandoc), ("weasyprint", weasy)) if not p]
         return False, "PDF nije izrađen: nedostaje " + ", ".join(missing) + " (vidi CONTRIBUTING.md)"
+    lang = args.lang or DEFAULT_LANG
+    labels = LANGS[lang]
     footer = f"{args.author} · ORCID {args.orcid} · SHA-256 (Markdown) {md_hash}"
     css_path = os.path.join(workdir, "pdf.css")
     write_new(css_path, (CSS % {"footer_left": css_escape(footer)}).encode("utf-8"))
     meta = (f'<div class="oz-meta">{html.escape(args.author)} · ORCID '
-            f'{html.escape(args.orcid)} · {html.escape(args.series)} · verzija {html.escape(args.version)}<br>'
-            f'SHA-256 izvornog Markdowna: {md_hash}</div>')
+            f'{html.escape(args.orcid)} · {html.escape(args.series)} · {labels["version"]} {html.escape(args.version)}<br>'
+            f'{labels["md_hash"]}: {md_hash}</div>')
     meta_path = os.path.join(workdir, "pdf-zaglavlje.html")
     write_new(meta_path, meta.encode("utf-8"))
     if os.path.exists(out_pdf):
         return False, f"PDF nije izrađen: {out_pdf} već postoji"
     cmd = [pandoc, md_path, "--from", "markdown", "--to", "html5", "--standalone",
            "--pdf-engine", weasy, "--css", css_path, "--include-before-body", meta_path,
-           "--metadata", f"title={args.title}", "--metadata", "lang=hr", "-V", "title=",
+           "--metadata", f"title={args.title}", "--metadata", f"lang={lang}", "-V", "title=",
            "-o", out_pdf]
     try:
         p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
@@ -123,10 +143,14 @@ def parse_args(argv):
     p.add_argument("--title", help="naslov (zadano: naslov H1 iz Markdowna)")
     p.add_argument("--author", default=DEFAULTS["author"])
     p.add_argument("--orcid", default=DEFAULTS["orcid"])
-    p.add_argument("--series", default=DEFAULTS["series"])
+    p.add_argument("--series", help="naziv serije (zadano: prema jeziku)")
+    p.add_argument("--lang", choices=sorted(LANGS),
+                   help="jezik zapisa: natpisi i jezik PDF-a, naziv serije i oznaka Language "
+                        "(zadano: hr, bez oznake Language)")
     p.add_argument("--version", default=DEFAULTS["version"])
     p.add_argument("--source", help="URL izvornika (npr. Substack)")
     p.add_argument("--previous", help="SHA-256 prethodne verzije (ispravak ili prijevod)")
+    p.add_argument("--previous-tx", help="Arweave Transaction ID prethodne verzije (oznaka Previous-TX-ID)")
     p.add_argument("--out", help="nova izlazna mapa (zadano: priprema/<naziv>)")
     p.add_argument("--no-pdf", action="store_true", help="preskoči izradu PDF-a")
     mode = p.add_mutually_exclusive_group()
@@ -149,6 +173,10 @@ def main(argv=None):
     if args.previous and not re.fullmatch(r"[0-9a-f]{64}", args.previous):
         sys.stderr.write("--previous mora biti SHA-256 (64 heksadecimalna znaka)\n")
         return EXIT_ERR
+    if args.previous_tx and not re.fullmatch(r"[A-Za-z0-9_-]{43}", args.previous_tx):
+        sys.stderr.write("--previous-tx mora biti Arweave Transaction ID (43 znaka base64url)\n")
+        return EXIT_ERR
+    args.series = args.series or LANGS[args.lang or DEFAULT_LANG]["series"]
     with open(md_path, "rb") as f:
         md_bytes = f.read()
     try:
@@ -194,6 +222,10 @@ def main(argv=None):
         "prethodni_sha256": args.previous,
         "datoteke": files,
     }
+    if args.previous_tx:
+        manifest["prethodni_tx_id"] = args.previous_tx
+    if args.lang:
+        manifest["jezik"] = args.lang
     write_new(os.path.join(out_dir, "manifest.json"),
               (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     rows = "\n".join(
