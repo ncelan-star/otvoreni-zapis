@@ -51,7 +51,7 @@ Uspoređeno s tekstom izvora: Turing 1950.; *Philosophical Investigations* §§4
 
 Watermark: Anthropicova stranica potvrđuje oznake na starijim modelima i navodi da tekst nastao prije podrške ne mora nositi oznaku. Arhivirana Anthropicova stranica za pomoć pokazuje oznake teksta na modelima Fable 5, Opus 4.8 i Sonnet 5 u snimci od 1. listopada 2026.; Anthropicove bilješke o izdanjima bilježe sljedeće modele 3. i 16. studenoga 2026.
 
-**Otvoreno:** ista snimka prikazuje i stariji model Opus 5 kao označen, i to bez napomene o uvođenju u tijeku. Uvođenje je zato vjerojatno počelo prije listopada. Esej zadržava „between October and November 2026”; točnija bi bila formulacija „by November 2026”.
+**Odlučeno (1. siječnja 2027.):** autor zadržava formulaciju „between October and November 2026”. Razmotreno: ista snimka prikazuje i stariji model Opus 5 kao označen, i to bez napomene o uvođenju u tijeku. Uvođenje je zato vjerojatno počelo prije listopada. Prijedlog je bio „by November 2026”.
 
 ### Provjereno u izdanjima (prema autorovoj provjeri)
 
