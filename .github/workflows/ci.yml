@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,3 +26,18 @@ jobs:
         run: python -m unittest discover -s scripts/verify/tests -t scripts/verify/tests -v
       - name: Offline provjera zapisa
         run: python scripts/verify --offline
+
+  # Ručno pokretljiva mrežna provjera; ne miješa se s lokalnim testovima.
+  verify-arweave:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Mrežna provjera Arweave zapisa
+        run: python scripts/verify --timeout 30 --retries 3

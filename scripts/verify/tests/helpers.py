@@ -67,7 +67,7 @@ class TempRepo:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
-def run(args):
+def run(args, fetcher=None):
     buf = io.StringIO()
     out = io.BytesIO()
 
@@ -81,5 +81,5 @@ def run(args):
             pass
 
     with contextlib.redirect_stdout(W()):
-        code = main(args)
+        code = main(args, fetcher)
     return code, out.getvalue().decode("utf-8") + buf.getvalue()

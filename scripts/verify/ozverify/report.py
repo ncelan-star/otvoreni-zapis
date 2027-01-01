@@ -43,6 +43,7 @@ def render_text(rep: Report, strict=False) -> str:
                  f"NEPROVJERENO {c['NEPROVJERENO']}")
     if strict:
         lines.append("Način --strict: upozorenja daju pad.")
+    lines.append("Arweave: provjeren preko mreže." if rep.arweave_checked else "Arweave: NIJE PROVJEREN (ili provjera nije dovršena).")
     lines.append(f"UKUPNI REZULTAT: {status}")
     return "\n".join(lines) + "\n"
 

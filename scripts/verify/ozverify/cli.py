@@ -5,6 +5,7 @@ import sys
 
 from .local import Context, check_local
 from .history import check_history
+from .arweave import Client, check_arweave, urllib_fetcher, GATEWAY, TIMEOUT, RETRIES
 from .model import Report
 from .report import render_text, render_json
 
@@ -19,11 +20,15 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="ispis u JSON formatu")
     p.add_argument("--strict", action="store_true", help="upozorenja daju pad")
     p.add_argument("--offline", action="store_true", help="bez mrežne provjere Arweavea")
+    p.add_argument("--gateway", default=GATEWAY, help="Arweave gateway (zadano: https://arweave.net)")
+    p.add_argument("--timeout", type=float, default=TIMEOUT, help="vremensko ograničenje zahtjeva u sekundama")
+    p.add_argument("--retries", type=int, default=RETRIES, help="najveći broj pokušaja po zahtjevu")
+    p.add_argument("--backoff", type=float, default=1.0, help="početna pauza između pokušaja u sekundama")
     p.add_argument("--no-history", action="store_true", help="preskoči provjeru ranijih Git verzija")
     return p
 
 
-def run(args) -> Report:
+def run(args, fetcher=None) -> Report:
     rep = Report()
     root = os.path.abspath(args.root)
     ctx = Context(root)
@@ -32,12 +37,23 @@ def run(args) -> Report:
         rep.notes.append("Git povijest nije pregledana (--no-history).")
     else:
         rep.extend(check_history(ctx))
+    if args.offline:
+        rep.notes.append("Arweave nije provjeravan (--offline): potvrda u bloku, dostupnost sadržaja i oznake "
+                         "nisu utvrđeni.")
+    else:
+        client = Client(fetcher or urllib_fetcher(args.timeout), gateway=args.gateway,
+                        retries=max(1, args.retries), backoff=max(0.0, args.backoff))
+        aw = check_arweave(ctx, client)
+        rep.extend(aw)
+        rep.arweave_checked = not any(r.status == "NEPROVJERENO" for r in aw)
+        if not rep.arweave_checked:
+            rep.notes.append("Arweave provjera nije dovršena: dio zahtjeva nije uspio (vidi NEPROVJERENO).")
     return rep
 
 
-def main(argv=None) -> int:
+def main(argv=None, fetcher=None) -> int:
     args = build_parser().parse_args(argv)
-    rep = run(args)
+    rep = run(args, fetcher)
     out = render_json(rep, args.strict) if args.json else render_text(rep, args.strict)
     stream = sys.stdout
     try:

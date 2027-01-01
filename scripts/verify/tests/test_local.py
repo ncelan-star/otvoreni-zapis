@@ -27,7 +27,7 @@ class LocalChecks(unittest.TestCase):
         self.repo.cleanup()
 
     def verify(self, *extra):
-        return run(["--root", self.repo.dir, "--no-history", "--json", *extra])
+        return run(["--root", self.repo.dir, "--no-history", "--offline", "--json", *extra])
 
     def assertFailed(self, code, out, subject):
         data, st = statuses(out)
@@ -100,7 +100,7 @@ class LocalChecks(unittest.TestCase):
         self.assertEqual(code, 1)
 
     def test_text_output_in_croatian(self):
-        code, out = run(["--root", self.repo.dir, "--no-history"])
+        code, out = run(["--root", self.repo.dir, "--no-history", "--offline"])
         self.assertIn("UKUPNI REZULTAT", out)
         self.assertIn("očekivano:", out)
 
@@ -113,7 +113,7 @@ class HistoryChecks(unittest.TestCase):
         self.repo.cleanup()
 
     def test_no_git_is_warning(self):
-        code, out = run(["--root", self.repo.dir, "--json"])
+        code, out = run(["--root", self.repo.dir, "--json", "--offline"])
         self.assertIn("Git povijest", out)
         self.assertEqual(code, 0)
 
@@ -125,19 +125,19 @@ class HistoryChecks(unittest.TestCase):
         self.repo.git("commit", "-q", "-m", "stari zapis")
         self.repo.write("ARWEAVE.md", current)
         self.repo.git("commit", "-q", "-am", "ispravak")
-        code, out = run(["--root", self.repo.dir, "--json"])
+        code, out = run(["--root", self.repo.dir, "--json", "--offline"])
         data = json.loads(out)
         warn = [r for r in data["provjere"] if r["group"] == "povijest" and r["status"] == "UPOZORENJE"]
         self.assertTrue(any(r["expected"] == "9" and r["actual"] == "7" and "@" in r["check"] for r in warn), warn)
         self.assertEqual(code, 0)
-        code, _ = run(["--root", self.repo.dir, "--json", "--no-history"])
+        code, _ = run(["--root", self.repo.dir, "--json", "--no-history", "--offline"])
         self.assertEqual(code, 0)
 
 
 class RealRepository(unittest.TestCase):
     def test_current_repository_passes_offline(self):
         from helpers import REPO
-        code, out = run(["--root", REPO, "--json"])
+        code, out = run(["--root", REPO, "--json", "--offline"])
         self.assertEqual(code, 0, out)
 
 
