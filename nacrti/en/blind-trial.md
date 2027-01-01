@@ -1,14 +1,8 @@
-# Blind Trial: Turing, Wittgenstein and the Limit of the Test
-
-> **DRAFT. Machine translation awaiting the author's review. Unpublished and unarchived.**
->
-> Translator's note: translated from the Croatian by Claude Opus 5.6 (running in Perplexity Computer) on 1 January 2027, from the Markdown file `slijepa-proba.md` by Nikola Čelan (ORCID 0009-0001-6517-5376). Quotations from Turing and Wittgenstein follow the English editions listed under Sources. The marker [TREBA PROVJERITI] ("to be verified") flags a quotation that has not been checked against its primary source. Key terms appear with the Croatian original in brackets at first mention and are collected in the glossary at the end.
->
-> Prethodni SHA-256: 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68
+# The Blind Test: Turing, Wittgenstein and the Limit of the Test
 
 *The imitation game measures a distribution of judgements. Whether a stake has remained in the game is something it cannot, by construction, measure. At that limit Wittgenstein begins.*
 
-In 1950 Alan Turing replaced the question "can machines think?" with a game in which the interrogator does not see the other party and judges only by the written text. This is a blind trial (*slijepa proba*), literally. It measures how often we guess which player is the machine; whether anyone in the game has put something at risk lies outside its reach.
+In 1950 Alan Turing replaced the question "can machines think?" with a game in which the interrogator does not see the interlocutor and judges only by the written text. This is a blind test (*slijepa proba*) in the literal sense. It measures how often we guess which player is the machine; whether anyone in the game has put something at stake lies outside its measure.
 
 *This is the first text in the series "Philosophy of Artificial Intelligence". Each part can be read on its own.*
 
@@ -18,55 +12,55 @@ Turing's paper "Computing Machinery and Intelligence" appeared in October 1950 i
 
 In doing so Turing claims neither that machines think nor that they do not. He says that the question, in the form in which it was posed, is unusable, and a few pages later he puts it more sharply: "The original question, 'Can machines think?' I believe to be too meaningless to deserve discussion."
 
-The replacement is a methodological decision: if we cannot say what thinking is, we can say what would have to happen for us to be no longer able to deny it.
+The replacement is a methodological decision: if we cannot say what thinking is, we can say what would have to happen for it to be impossible for us to deny it any longer.
 
-## The Game as a Blind Trial
+## The Game as a Blind Test
 
 The imitation game is described precisely. There are three participants: a man (A), a woman (B) and an interrogator (C), who may be of either sex. The interrogator "stays in a room apart from the other two". He knows them only by the labels X and Y, and at the end he must say which label belongs to which person. The answers arrive in writing, so that the voice gives nothing away. Turing then changes one of the players: what if a machine takes the part of A?
 
-The interrogator does not see the other party. He does not hear them. He does not know their name. All he has before him is the written output and two labels. This is a blind trial in the strict sense: two outputs side by side, the signature removed, and the question whether anyone can tell whose is whose.
+The interrogator does not see the interlocutor. He does not hear him. He does not know his name. All he has before him is the written output and two labels. This is a blind test in the strict sense: two outputs side by side, the signature removed, and the question whether anyone can tell whose is whose.
 
 Before Turing the procedure had been used by wine tasters, by juries behind the screen at auditions and in anonymous peer review, for the same reason: so that the judgement would not depend on the name. Turing's contribution is to have applied this procedure to a question until then considered metaphysical, and to have turned that question into an experiment.
 
-## What the Trial Measures
+## What the Test Measures
 
 Turing also says what he expects. He believes that in about fifty years' time it will be possible to programme computers to play the imitation game "so well that an average interrogator will not have more than 70 per cent chance of making the right identification after five minutes of questioning".
 
-The measure is in that sentence: the percentage of correct judgements made by an average interrogator after a given time. The result of the trial is a distribution of judgements: how often the interrogator guesses right, and how far that exceeds chance. The machine "passes" when this distribution comes close enough to guesswork.
+The measure is in that sentence: the percentage of correct judgements made by an average interrogator after a given time. The result of the test is a distribution of judgements: how often the interrogator guesses right, and how far that exceeds chance. The machine "passes" when this distribution comes close enough to chance guessing.
 
-The measure is clean, and that is its strength: it asks for no insight into an interior that we lack even in the case of other people, it depends on no theory of consciousness, and it measures, honestly, what can be measured.
+The measure is clean, and that is its strength: it asks for no insight into an interior that we lack even in the case of other people, it depends on no theory of consciousness, and it measures what can be measured, fairly.
 
-But by construction it measures only that. The blind trial removes the name precisely so that the judgement will not depend on who stood behind the output. For that reason it cannot give back what it has removed. It cannot say whether whoever is behind the label X risked anything by answering, whether they could have refused the question and paid for the refusal, whether a single move was theirs in the sense that they could be held to it. This is what we shall call the stake (*stavka*): that which someone can lose in an act because they have chosen it.
+But by construction it measures only that. The blind test removes the name precisely so that the judgement will not depend on who stood behind the output. For that reason it cannot give back what it has removed. It cannot say whether whoever is behind the label X risked anything by answering, whether they could have refused the question and paid for the refusal, whether a single move was theirs in the sense that they could be held to it. This is what we shall call the stake (*stavka*): that which someone can lose in an act because they have chosen it.
 
-The trial measures a distribution. It does not measure whether a stake has remained, because the question about the stake is a question about what the trial has deliberately screened off.
+The test measures a distribution. It does not measure whether a stake has remained, because the question about the stake is a question about what the test has deliberately screened off.
 
 ## The Black Box
 
-The cybernetic principle of the black box (*crna kutija*; Ashby, Wiener) states that a system is known only through the relation between its input and its output. The interior is inaccessible or irrelevant. Behaviour is described by a transfer function.
+The cybernetic principle of the black box (*crna kutija*; Ashby 1956, p. 86; Wiener 1961, pp. x–xi, n. 1) states that a system is known only through the relation between its input and its output. The interior is inaccessible or irrelevant. In the terms of this essay, behaviour is described by a transfer function.
 
 The principle applies directly to success measured at the output, and it is already present in Turing's set-up. Turing's imitation game is a black box: the interrogator does not see who or what is behind the label, only what comes out. The Dartmouth programme (every aspect of intelligence can be described so precisely that a machine can simulate it) turns this replacement into a method. Success is a function of the output.
 
-The black box names a limit: no one looks inside, because one cannot or need not; this is a decision about what counts. The trial removes the name and cannot restore it; the black box adds that the name is not even sought. The input is a question, the output is an answer, and everything in between stays closed. The stake, if there is one, lies in the possibility of refusing the output or of answering for it. That is outside the transfer function, and so the black box does not measure it.
+The black box names a limit: no one looks inside, because one cannot or need not; this is a decision about what counts. The test removes the name and cannot restore it; the black box adds that the name is not even sought. The input is a question, the output is an answer, and everything in between stays closed. The stake, if there is one, lies in the possibility of refusing the output or of answering for it. That is outside the transfer function, and so the black box does not measure it.
 
-### What This Yields as a Whole
+### What the Totality Yields
 
-The black box names the condition under which the blind trial works: success is measured only at the output, so neither opening the box nor the internal states restore the stake. The blind trial is a procedure, the black box is the limit of that procedure, and for this reason the output cannot be proof that someone has remained in the game as one who can lose.
+The black box names the condition under which the blind test works: success is measured only at the output, so neither opening the box nor the internal states restore the stake. The blind test is a procedure, the black box is the limit of that procedure, and for this reason the output cannot be proof that someone has remained in the game as one who can lose.
 
 ## Turing Knew What He Was Doing
 
 Turing knew exactly what he was doing. He deliberately replaced a question he did not know how to pose with a question that can be carried out. He also foresaw the objection from interiority: in the section "The Argument from Consciousness" he replies that such a position, consistently followed through, would lead to solipsism, since for another human being, too, we have no evidence other than behaviour: "In short then, I think that most of those who support the argument from consciousness could be persuaded to abandon it rather than be forced into the solipsist position."
 
-A limit is the place where a measuring instrument ceases to have jurisdiction. A thermometer is not in error when it fails to measure pressure. The imitation game is not in error when it fails to measure the stake. The problem arises only when the thermometer's reading is taken for a weather forecast, that is, when the result of the blind trial is read as a verdict on whether someone has remained in the game.
+A limit is the place where a measuring instrument ceases to have jurisdiction. A thermometer is not in error when it fails to measure pressure. The imitation game is not in error when it fails to measure the stake. The problem arises only when the thermometer's reading is taken for a weather forecast, that is, when the result of the blind test is read as a verdict on whether someone has remained in the game.
 
-Turing himself sensed this. In the same paragraph in which he declares the question too meaningless to discuss, he writes that by the end of the century "the use of words and general educated opinion" will have altered so much that one will be able to speak of machines thinking "without expecting to be contradicted". The answer, then, will be brought by a change in the use of words, and the trial will not supply it. Turing ruled out the Gallup poll as a method and then predicted that in the end the question would be settled by exactly that: by what people say.
+Turing himself sensed this. In the same paragraph in which he declares the question too meaningless to discuss, he writes that by the end of the century "the use of words and general educated opinion" will have altered so much that one will be able to speak of machines thinking "without expecting to be contradicted". The answer, then, will be brought by a change in the use of words, and the test will not supply it. Turing ruled out the Gallup poll as a method and then predicted that in the end the question would be settled by exactly that: by what people say.
 
-At this point, where the use of words settles what the trial cannot, Wittgenstein enters.
+At this point, where the use of words settles what the test cannot, Wittgenstein enters.
 
 ## Turing in Wittgenstein's Classroom
 
-The two men met. In 1939, in Cambridge, Turing attended Wittgenstein's lectures on the foundations of mathematics, published from the notes of Bosanquet, Malcolm, Rhees and Smythies as *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939* (edited by Cora Diamond, The Harvester Press, 1976). In the notes Turing is a constant interlocutor who defends the possibility of catching a contradiction in a calculus and removing it. The discussion of contradiction takes place at the end of Lecture XXI and in Lecture XXII (pp. 210–219): Turing says, "You cannot be confident about applying your calculus until you know that there is no hidden contradiction in it" (p. 217), and Wittgenstein asks, "And what about a 'hidden contradiction'? Is it there as long as it is hidden?" What would it even mean for a system to "contain" a contradiction while no one has used it?
+The two men met. In 1939, in Cambridge, Turing attended Wittgenstein's lectures on the foundations of mathematics, published from the notes of Bosanquet, Malcolm, Rhees and Smythies as *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939* (edited by Cora Diamond, The Harvester Press, 1976). In the notes Turing is a constant interlocutor who defends the possibility of catching a contradiction in a calculus and removing it. The discussion of contradiction takes place at the end of Lecture XXI and in Lecture XXII (pp. 210–219): Wittgenstein asks, "And what about a 'hidden contradiction'? Is it there as long as it is hidden?", and Turing replies, "You cannot be confident about applying your calculus until you know that there is no hidden contradiction in it" (both p. 217). The reply leaves Wittgenstein's question standing: what would it even mean for a system to "contain" a contradiction while no one has made use of it?
 
-Wittgenstein also left a remark on Turing's machines that is often quoted. It stands in the *Remarks on the Philosophy of Psychology* (vol. I, §1096): "Turing's 'machines'. These machines are humans who calculate. And one might express what he says also in the form of games." [TREBA PROVJERITI] Rossella Lupacchini ("Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 2026) reads it alongside Turing's paper of 1936, in which "computer" still means a human being with a pencil.
+Wittgenstein also left a remark on Turing's machines that is often quoted. It stands in the *Remarks on the Philosophy of Psychology* (vol. I, §1096): "Turing's 'machines'. These machines are humans who calculate. And one might express what he says also in the form of games." [to be verified] Rossella Lupacchini ("Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 2026) reads it alongside Turing's paper of 1936, in which "computer" still means a human being with a pencil.
 
 Turing's machine of 1936 is an abstraction of a human being following a rule: a finite number of states, a tape, the next symbol, the next step. Whatever can be carried out by mechanical rule-following can be carried out by the universal machine. For Turing this is the end of the question of what computation is. For Wittgenstein it is only the beginning of the question of what following a rule is.
 
@@ -88,9 +82,9 @@ Second, family resemblance. When he asks what is common to all games, the answer
 
 Third, following a rule. In §201 Wittgenstein formulates a paradox: "no course of action could be determined by a rule, because every course of action can be made out to accord with the rule." A new interpretation does not help, since it too would need a rule: in §201 Wittgenstein says that the grasp of a rule is exhibited in what we call "obeying the rule" and "going against it", and in §202 that following a rule is a practice ("And hence also 'obeying a rule' is a practice."). The rule is carried by a community in which someone can make a mistake, be corrected, insist and refuse.
 
-Wittgenstein does not say that a machine cannot follow a rule. "Following a rule" is a place within a practice and cannot be read off as a property of the output: the same string of signs may be a correct application, a chance match or a mockery of the rule, and the difference lies in who produced it, in which game, and whether they can be held to it.
+Wittgenstein does not say that a machine cannot follow a rule. "Following a rule" is a place in a practice, distinct from a property of the output: the same string of signs may be a correct application, a chance match or a mockery of the rule, and the difference lies in who produced it, in which game, and whether they can be held to it.
 
-And that is precisely what the blind trial removes.
+And that is precisely what the blind test removes.
 
 ## Dartmouth: The Set-up Becomes an Institution
 
@@ -98,9 +92,9 @@ Five years after Turing's article, the set-up acquired a programme. In a proposa
 
 The key words are "precisely described" and "simulate": Turing's replacement of the question turned into a research programme, which asks whether intelligence can be described precisely enough for a machine to imitate it. Success is measured at the output. To this the proposal adds an agenda: machines that use language, form abstractions and concepts, solve problems "now reserved for humans" and improve themselves.
 
-Here the line of thought and the history coincide. Turing in 1936 supplies the condition: the procedure can be mechanised. Turing in 1950 supplies the measure: a blind trial over the output. Dartmouth in 1956 supplies the institution: a field that accepts this measure as its own and takes its name from it, artificial intelligence.
+Here the line of thought and the history coincide. Turing in 1936 supplies the condition: the procedure can be mechanised. Turing in 1950 supplies the measure: a blind test over the output. Dartmouth in 1956 supplies the institution: a field that accepts this measure as its own and takes its name from it, artificial intelligence.
 
-## Where Early Artificial Intelligence Hit the Wall
+## Where Early Artificial Intelligence Struck
 
 Early symbolic artificial intelligence was, structurally, the Tractatus in a machine: knowledge as a set of statements, thinking as inference, understanding as the mapping of a proposition onto a state of affairs; the same picture of language, with no proven direct influence. Ben Toth, on the other hand, draws attention to a lesser-known, direct line: Margaret Masterman and the Cambridge Language Research Unit, one of the early programmes in computational linguistics built on Wittgensteinian foundations.
 
@@ -108,51 +102,61 @@ The symbolic programme was right about one thing: a large part of what we had ca
 
 Today's statistical language models are interesting because they seem to have read the later Wittgenstein. They work with use, and they learn the network of similarities from a vast number of examples, without searching for the essence of "game". Pennisi and Falzone, in "Wittgenstein, Turing and AI. An interview with ChatGPT" (*Rivista Italiana di Filosofia del Linguaggio*, published 2 November 2024), go so far as to see chatbots as proof that the theory of language-games is applicable. Toth, in the manuscript "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence" (preprint on PhilArchive, April 2026), rejects both the thesis that the models understand and the thesis that they are "stochastic parrots", and shifts the question to whether they participate in the practices that give language its meaning; the paper explicitly mentions the "largely forgotten Margaret Masterman/Cambridge Language Research Unit connection". The collection *Wittgenstein and Artificial Intelligence* (ed. Brian Ball, Alice C. Helliwell and Alessandro Rossi, Anthem Press, September 2024, two volumes: vol. I *Mind and Language*, vol. II *Values and Governance*) opens its first volume with Diane Proudfoot's chapter "Wittgenstein and Turing on AI: Myth Versus Reality".
 
-The cut made by this text is narrower than all three: the model has a record of use; it has the trace of a vast number of games, but none of them can hold it to a move. This describes what the blind trial cannot see, however well the machine passes it; whether the machine thinks is left undecided.
+The distinction drawn by this text is narrower than all three: the model has a record of use; it has the trace of a vast number of games, but none of them can hold it to a move. This describes what the blind test cannot see, however well the machine passes it; whether the machine thinks is left undecided.
 
 ## The Limit of the Measure
 
 Turing showed that a performance can be judged without the performer. Wittgenstein showed that meaning cannot be separated from the game in which someone is playing. These two claims do not contradict each other. They describe two different measurements.
 
-The first measurement asks what the distribution of correct judgements is once the name has been removed. On that question machines do better and better, and there is no reason to deny it. The second measurement asks whether someone has remained in the game as one who can lose. The blind trial cannot answer that question, because it was built so as not to ask it.
+The first measurement asks what the distribution of correct judgements is once the name has been removed. On that question machines do better and better, and there is no reason to deny it. The second measurement asks whether someone has remained in the game as one who can lose. The blind test cannot answer that question, because it was built so as not to ask it.
 
 A philosophy of artificial intelligence that stays with Turing measures a distribution. One that takes Wittgenstein seriously measures whether a stake has remained. The rest of this series is concerned with the second measurement.
 
-## Glossary Box: The Sandbox at the Output
+## Conceptual Frame: The Sandbox at the Output
 
-The sandbox at the output (*sandbox na izlazu*) works in the opposite way to the black box. The watermark that Anthropic has, since November 2026, also been embedding in the text of older models (new models in the EU have marked text since 2 August 2026), and that xAI offers in the Grok API as an option switched on by an administrator, does not close off a capability and does not touch the stake. It embeds in the output itself a statistical trace that can later be opened. The blind trial remains blind for anyone without the key. For anyone who has it, the output can be named as "generated". The black box continues to close off the interior, and the mark restores provenance, though not the name that the trial removed. The sandbox on volume (the French amendment I-1358, adopted on 30 October 2026 and dropped from the budget on 4 November, which provided for charging traffic by the gigabyte and did not look at content) counts passage, the sandbox at the output marks the object, and neither measures the stake.
+The sandbox at the output (*sandbox na izlazu*) works in the opposite way to the black box. The watermark carried by new Anthropic models in the EU since 2 August 2026 was extended between October and November 2026 to text generated by older models; it applies to text generated after it was switched on, and earlier text stays unmarked. xAI offers a watermark in the Grok API as an option switched on by an administrator. Such a watermark does not close off a capability and does not touch the stake. It embeds in the output itself a statistical trace that can later be opened. The blind test remains blind for anyone without the key. For anyone who has it, the output can be named as "generated". The black box continues to close off the interior, and the mark restores provenance. The name the test removed stays removed. The sandbox on volume (the French amendment I-1358, adopted on 30 October 2026 and dropped from the budget on 4 November, which provided for charging traffic by the gigabyte and did not look at content) counts passage, the sandbox at the output marks the object, and neither measures the stake.
 
 The self-assessment that Anthropic described on 16 October 2026 works in a similar way: after a reply, Claude gives a safety assessment of the conversation, which the user does not see and which serves for later review. The mark remains part of the transfer function. The model carries on and then marks.
 
-Copyright protects only what cannot be reduced to the output: the watermark marks the text as generated, but the stake remains in the human selection and reworking, which cannot be removed.
+In US copyright practice, protection turns on the human contribution: purely AI-generated material is not protected, while human selection, arrangement and modification can be (U.S. Copyright Office 2025; *Thaler v. Perlmutter* 2025). The watermark marks the text as generated, but the stake remains in the human selection and reworking, which cannot be removed.
 
 ## Sources
 
-- Alan Turing, "Computing Machinery and Intelligence", *Mind* LIX/236 (October 1950), pp. 433–460. https://academic.oup.com/mind/article/LIX/236/433/986238
-- *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939*, ed. Cora Diamond, The Harvester Press, 1976 (Lectures XXI–XXII, pp. 210–219).
-- Ludwig Wittgenstein, *Remarks on the Philosophy of Psychology*, vol. I, §1096; Rossella Lupacchini, "Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 2026. https://www.mdpi.com/2409-9287/11/1/10
-- Ludwig Wittgenstein, *Filozofijska istraživanja*, translated by Igor Mikecin, Nakladni zavod Globus, Zagreb, 1998.
-- J. McCarthy, M. L. Minsky, N. Rochester, C. E. Shannon, Dartmouth proposal, 31 August 1955. https://people.csail.mit.edu/brooks/idocs/DartmouthProposal.pdf
-- ALPAC, *Language and Machines: Computers in Translation and Linguistics*, National Academy of Sciences, 1966; James Lighthill, "Artificial Intelligence: A General Survey", 1973.
-- Pennisi and Falzone, "Wittgenstein, Turing and AI. An interview with ChatGPT", *Rivista Italiana di Filosofia del Linguaggio*, 2 November 2024. https://rifl.unical.it/index.php/rifl/article/view/863
-- *Wittgenstein and Artificial Intelligence*, ed. Brian Ball, Alice C. Helliwell and Alessandro Rossi, Anthem Press, 2024, two volumes.
-- Ben Toth, "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence", manuscript/preprint, PhilArchive, April 2026. https://philarchive.org/rec/TOTNGN
-- Anthropic, "How Claude's text watermark works", 14 August 2026. https://www.anthropic.com/news/claude-text-watermark; Anthropic, "Scaling Misuse Detection with Self-Assessment", 16 October 2026. https://safeguards.anthropic.com/2026/self-assessment/; xAI documentation on watermarking. https://docs.x.ai/developers/advanced-api-usage/watermarking
+- ALPAC (Automatic Language Processing Advisory Committee), *Language and Machines: Computers in Translation and Linguistics*, Publication 1416, National Academy of Sciences, National Research Council, Washington, D.C., 1966. https://aclanthology.org/www.mt-archive.info/ALPAC-1966.pdf
+- Anthropic, "How Claude marks AI-generated content", Claude Help Center. https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content
+- Anthropic, "How Claude's text watermark works", 14 August 2026. https://www.anthropic.com/news/claude-text-watermark
+- Anthropic, "Scaling Misuse Detection with Self-Assessment", 16 October 2026. https://safeguards.anthropic.com/2026/self-assessment/
+- Ashby, W. Ross, *An Introduction to Cybernetics*, Chapman & Hall, London, 1956, ch. 6, "The Black Box", p. 86. https://pespmc1.vub.ac.be/books/IntroCyb_old.pdf
+- Assemblée nationale, Projet de loi de finances pour 2027 (no. 3210), amendment no. I-1358, adopted 30 October 2026. https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/AN/1358
+- Assemblée nationale, public vote no. 9759 on the first part of the Projet de loi de finances pour 2027 (rejected), 4 November 2026. https://www.assemblee-nationale.fr/dyn/17/scrutins/9759
+- Ball, Brian, Alice C. Helliwell and Alessandro Rossi (eds.), *Wittgenstein and Artificial Intelligence*, 2 vols., Anthem Press, 2024.
+- Is It Watermarked?, "Claude Watermark: Which Claude Models Are Watermarked?", checked 22 December 2026. https://isitwatermarked.com/claude/
+- Lighthill, James, "Artificial Intelligence: A General Survey", in *Artificial Intelligence: A Paper Symposium*, Science Research Council, London, 1973. https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm
+- Lupacchini, Rossella, "Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 10, 2026. https://www.mdpi.com/2409-9287/11/1/10
+- McCarthy, J., M. L. Minsky, N. Rochester and C. E. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence", 31 August 1955. http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
+- Pennisi, Antonino, and Alessandra Falzone, "Wittgenstein, Turing and AI. An interview with ChatGPT", *Rivista Italiana di Filosofia del Linguaggio*, 2 November 2024. https://rifl.unical.it/index.php/rifl/article/view/863
+- *Thaler v. Perlmutter*, No. 23-5233, 130 F.4th 1039 (D.C. Cir., 18 March 2025). https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf
+- Toth, Ben, "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence", manuscript/preprint, PhilArchive, April 2026. https://philarchive.org/rec/TOTNGN
+- Turing, A. M., "On Computable Numbers, with an Application to the Entscheidungsproblem", *Proceedings of the London Mathematical Society*, series 2, vol. 42 (1936–37), pp. 230–265. https://doi.org/10.1112/plms/s2-42.1.230
+- Turing, A. M., "Computing Machinery and Intelligence", *Mind* LIX/236 (October 1950), pp. 433–460. https://academic.oup.com/mind/article/LIX/236/433/986238
+- U.S. Copyright Office, *Copyright and Artificial Intelligence, Part 2: Copyrightability*, January 2025. https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf
+- Wiener, Norbert, *Cybernetics: or Control and Communication in the Animal and the Machine*, 2nd ed., The M.I.T. Press, Cambridge, Massachusetts, 1961, preface to the second edition, pp. x–xi, n. 1.
+- Wittgenstein, Ludwig, *Filozofijska istraživanja*, translated by Igor Mikecin, Nakladni zavod Globus, Zagreb, 1998.
+- Wittgenstein, Ludwig, *Philosophical Investigations*, translated by G. E. M. Anscombe, Macmillan, 1958 (first published by Basil Blackwell, 1953), §§43, 67, 201, 202.
+- Wittgenstein, Ludwig, *Remarks on the Philosophy of Psychology*, vol. I, edited by G. E. M. Anscombe and G. H. von Wright, translated by G. E. M. Anscombe, Blackwell, Oxford, 1980, §1096.
+- Wittgenstein, Ludwig, *Tractatus Logico-Philosophicus*, translated by C. K. Ogden, Kegan Paul, 1922, preface and proposition 7. https://www.gutenberg.org/ebooks/5740
+- *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939*, edited by Cora Diamond, The Harvester Press, 1976, Lectures XXI–XXII, pp. 210–219.
+- xAI, "Output watermarking", developer documentation. https://docs.x.ai/developers/advanced-api-usage/watermarking
 
-Editions added for this translation:
+English quotations are given as in the source. Quotations from the *Philosophical Investigations* (§43, §67, §201 and §202) follow Anscombe's translation.
 
-- Ludwig Wittgenstein, *Philosophical Investigations*, translated by G. E. M. Anscombe, Macmillan, 1958 (first published by Basil Blackwell, 1953), §§43, 67, 201, 202.
-- Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, translated by C. K. Ogden, Kegan Paul, 1922, Preface and proposition 7; the closing sentence of the paragraph on the Tractatus follows its wording. https://www.gutenberg.org/ebooks/5740
-
----
-
-*Author's note in the original: the English quotations are given as in the source, the Croatian renderings of Wittgenstein's paragraphs are the author's own, and the published translation by Igor Mikecin is listed in the sources. In this translation the author's Croatian renderings of §43 and §201 are replaced with Anscombe's English text.*
+Translated from the Croatian by the author with the assistance of Claude Opus 5.6; reviewed by the author.
 
 ## Glossary
 
-- **slijepa proba**: blind trial. A procedure in which the name is removed from the output before it is judged.
-- **stavka**: stake. That which someone can lose in an act because they have chosen it.
-- **crna kutija**: black box. A system known only through the relation between its input and output.
-- **sandbox** (*na izlazu*, *na volumenu*): sandbox (at the output, on volume). A mark or count applied to what comes out, leaving the capability open.
-- **uzmak**: withdrawal. Does not occur in this essay; proposed for the series.
-- **digitalni larpurlartizam**: digital *l'art pour l'art*. Does not occur in this essay; proposed for the series.
+- blind test (*slijepa proba*): a procedure in which the name is removed from the output before it is judged
+- stake (*stavka*): what someone can lose in an act because they chose
+- black box (*crna kutija*): a system known only through the relation between its input and output
+- sandbox (*sandbox*), at the output (*na izlazu*) or on volume (*na volumenu*): a mark or count applied to what comes out, leaving the capability open
+- withdrawal (*uzmak*): a retreat from the field in which a claim can be checked
+- digital *l'art pour l'art* (*digitalni larpurlartizam*): digital production pursued for its own sake
