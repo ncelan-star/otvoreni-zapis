@@ -5,6 +5,8 @@ import sys
 
 from .local import Context, check_local
 from .history import check_history
+from .structure import check_reviews, check_attestations
+from .immutability import check_immutability
 from .arweave import Client, check_arweave, urllib_fetcher, GATEWAY, TIMEOUT, RETRIES
 from .model import Report
 from .report import render_text, render_json
@@ -24,6 +26,9 @@ def build_parser():
     p.add_argument("--timeout", type=float, default=TIMEOUT, help="vremensko ograničenje zahtjeva u sekundama")
     p.add_argument("--retries", type=int, default=RETRIES, help="najveći broj pokušaja po zahtjevu")
     p.add_argument("--backoff", type=float, default=1.0, help="početna pauza između pokušaja u sekundama")
+    p.add_argument("--immutability-base", metavar="REV",
+                   help="provjeri nepromjenjivost arhiviranih zapisa prema osnovnoj reviziji (npr. origin/main)")
+    p.add_argument("--immutability-head", metavar="REV", default="HEAD", help="nova revizija (zadano: HEAD)")
     p.add_argument("--no-history", action="store_true", help="preskoči provjeru ranijih Git verzija")
     return p
 
@@ -33,6 +38,10 @@ def run(args, fetcher=None) -> Report:
     root = os.path.abspath(args.root)
     ctx = Context(root)
     rep.extend(check_local(ctx))
+    rep.extend(check_reviews(ctx))
+    rep.extend(check_attestations(ctx))
+    if args.immutability_base is not None:
+        rep.extend(check_immutability(root, args.immutability_base, args.immutability_head))
     if args.no_history:
         rep.notes.append("Git povijest nije pregledana (--no-history).")
     else:

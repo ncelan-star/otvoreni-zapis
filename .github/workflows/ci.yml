@@ -27,6 +27,31 @@ jobs:
       - name: Offline provjera zapisa
         run: python scripts/verify --offline
 
+  immutability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Nepromjenjivost prema osnovnoj grani PR-a ili prethodnom commitu
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            BASE="origin/$BASE_REF"
+          elif [ "$EVENT" = "push" ]; then
+            BASE="$BEFORE"
+          else
+            BASE="HEAD~1"
+          fi
+          python scripts/verify --offline --no-history --immutability-base "$BASE"
+
   # Ručno pokretljiva mrežna provjera; ne miješa se s lokalnim testovima.
   verify-arweave:
     if: github.event_name == 'workflow_dispatch'

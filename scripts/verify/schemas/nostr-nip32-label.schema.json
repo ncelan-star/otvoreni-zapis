@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ncelan-star/otvoreni-zapis/scripts/verify/schemas/nostr-nip32-label.schema.json",
+  "title": "Otvoreni zapis — Nostr NIP-32 oznaka (v0.1)",
+  "description": "Događaj kind 1985 (NIP-32) vezan za SHA-256 zapisa oznakom [\"x\", <sha256>]. Imenski prostor je org.otvorenizapis. Provjerava se struktura; Schnorr potpis i id događaja provjeravaju se zasebno.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "verzija_formata", "vrsta", "zapis_sha256", "event"],
+  "properties": {
+    "format": {"const": "nostr-nip32"},
+    "verzija_formata": {"const": "0.1"},
+    "vrsta": {"enum": ["recenzija", "prigovor", "potvrda"]},
+    "zapis_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "zapis_datoteka": {"type": "string", "minLength": 1},
+    "potpisnik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vrsta"],
+      "properties": {
+        "vrsta": {"enum": ["ljudski", "strojni"]},
+        "ime": {"type": "string", "minLength": 1},
+        "orcid": {"type": "string", "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"},
+        "operater": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "datum": {"type": "string", "format": "date"}
+      }
+    },
+    "relays": {"type": "array", "items": {"type": "string", "pattern": "^wss://"}},
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pubkey", "created_at", "kind", "tags", "content", "sig"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "pubkey": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "created_at": {"type": "integer", "minimum": 0},
+        "kind": {"const": 1985},
+        "tags": {"type": "array", "minItems": 3, "items": {"type": "array", "minItems": 2, "items": {"type": "string"}}},
+        "content": {"type": "string"},
+        "sig": {"type": "string", "pattern": "^[0-9a-f]{128}$"}
+      }
+    }
+  }
+}
