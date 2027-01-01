@@ -8,8 +8,8 @@
   "datoteke": [
     {
       "datoteka": "blind-trial.md",
-      "velicina_b": 26365,
-      "sha256": "5049b181d877f82424f92048ec9fd92bd9ff389ccd5ab4a561f5b3bf9ab24390",
+      "velicina_b": 26689,
+      "sha256": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf",
       "oznake": [
         {
           "name": "App-Name",
@@ -33,11 +33,11 @@
         },
         {
           "name": "SHA-256",
-          "value": "5049b181d877f82424f92048ec9fd92bd9ff389ccd5ab4a561f5b3bf9ab24390"
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
         },
         {
           "name": "File-SHA-256",
-          "value": "5049b181d877f82424f92048ec9fd92bd9ff389ccd5ab4a561f5b3bf9ab24390"
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
         },
         {
           "name": "Source",
@@ -71,8 +71,8 @@
     },
     {
       "datoteka": "blind-trial.pdf",
-      "velicina_b": 65310,
-      "sha256": "667ba1969e4702fe3fc9864abe8bf17580e239f2c7eaec0f2c1dcfd5fc35aa50",
+      "velicina_b": 65334,
+      "sha256": "d4ce01e9ecad5f69a64558d9cb0c6dece5e519aad166cf1a8d0ead7d43b71a7d",
       "oznake": [
         {
           "name": "App-Name",
@@ -96,11 +96,11 @@
         },
         {
           "name": "SHA-256",
-          "value": "5049b181d877f82424f92048ec9fd92bd9ff389ccd5ab4a561f5b3bf9ab24390"
+          "value": "5c803c43b98fe5e02ec94512d22266073ec2c4b8e43fd8170ed49ba625e1b8bf"
         },
         {
           "name": "File-SHA-256",
-          "value": "667ba1969e4702fe3fc9864abe8bf17580e239f2c7eaec0f2c1dcfd5fc35aa50"
+          "value": "d4ce01e9ecad5f69a64558d9cb0c6dece5e519aad166cf1a8d0ead7d43b71a7d"
         },
         {
           "name": "Source",
