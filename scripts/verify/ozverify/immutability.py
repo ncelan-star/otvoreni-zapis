@@ -7,7 +7,7 @@
   INTERVENCIJE.md moraju ostati doslovno isti i istim redom ispred novih.
 - Nearhivirane datoteke recenzija (RECENZIJE-*.md) dopunjavaju se samo na kraju.
 - Ispravci i prijevodi dodaju se kao nove datoteke s retkom
-  „Prethodni SHA-256: <hash>”; hash mora pripadati arhiviranom zapisu.
+  „Prethodni SHA-256: <hash>” (u engleskom tekstu „Previous SHA-256: <hash>”); hash mora pripadati arhiviranom zapisu.
 """
 import re
 from typing import List, Set
@@ -19,7 +19,7 @@ from .model import Result, PROLAZ, PAD, UPOZORENJE, NEPROVJERENO
 
 G = "nepromjenjivost"
 REGISTERS = ("ARWEAVE.md", "INTERVENCIJE.md")
-PREV_RE = re.compile(r"Prethodni\s+(?:SHA-256|hash)\s*:\s*`?([0-9a-f]{64})`?", re.IGNORECASE)
+PREV_RE = re.compile(r"\b(?:Prethodni|Previous)\s+(?:SHA-256|hash)\s*:\s*`?([0-9a-f]{64})`?", re.IGNORECASE)
 REVIEWS_RE = re.compile(r"^RECENZIJE-[^/]+\.md$")
 ZERO = re.compile(r"^0+$")
 
@@ -74,7 +74,7 @@ def check_immutability(root: str, base: str, head: str = "HEAD") -> List[Result]
             changed.add(path)
             if path in archived:
                 out.append(Result(path, "izmjena arhiviranog zapisa", PAD, "nepromijenjeno bajt po bajt", "izmijenjeno",
-                                  note="ispravak ili prijevod dodaj kao novu datoteku s „Prethodni SHA-256”", group=G))
+                                  note="ispravak ili prijevod dodaj kao novu datoteku s „Prethodni SHA-256” ili „Previous SHA-256”", group=G))
             elif path in REGISTERS:
                 old = (show(root, base, path) or b"").decode("utf-8", "replace")
                 new = (show(root, head, path) or b"").decode("utf-8", "replace")

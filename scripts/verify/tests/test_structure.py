@@ -253,6 +253,18 @@ class Immutability(unittest.TestCase):
         code, res = self.check()
         self.assertTrue(any(r["subject"] == "prijevod.md" and r["status"] == "PAD" for r in res))
 
+    def test_english_version_reference(self):
+        self.repo.write("prijevod-en.md", "# Translation\n\nPrevious SHA-256: " + H + "\n")
+        self.commit()
+        code, res = self.check()
+        self.assertTrue(any(r["subject"] == "prijevod-en.md" and r["check"] == "referenca na prethodni hash"
+                            and r["status"] == "PROLAZ" for r in res))
+        self.repo.write("prijevod-en-2.md", "Previous SHA-256: `" + "e" * 64 + "`\n")
+        self.commit()
+        code, res = self.check()
+        self.assertEqual(code, 1)
+        self.assertTrue(any(r["subject"] == "prijevod-en-2.md" and r["status"] == "PAD" for r in res))
+
     def test_missing_base_is_unchecked(self):
         code, out = run(["--root", self.repo.dir, "--no-history", "--offline", "--immutability-base", "nepostoji"])
         self.assertEqual(code, 1)
