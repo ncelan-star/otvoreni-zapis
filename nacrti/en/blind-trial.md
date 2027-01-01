@@ -12,7 +12,7 @@ Turing's paper "Computing Machinery and Intelligence" appeared in October 1950 i
 
 In doing so Turing claims neither that machines think nor that they do not. He says that the question, in the form in which it was posed, is unusable, and a few pages later he puts it more sharply: "The original question, 'Can machines think?' I believe to be too meaningless to deserve discussion."
 
-The replacement is a methodological decision: if we cannot say what thinking is, we can say what would have to happen for it to be impossible for us to deny it any longer.
+The replacement is a methodological decision: if we cannot say what thinking is, we can say what would have to happen before we could no longer deny it.
 
 ## The Game as a Blind Test
 
@@ -48,7 +48,7 @@ The black box names the condition under which the blind test works: success is m
 
 ## Turing Knew What He Was Doing
 
-Turing knew exactly what he was doing. He deliberately replaced a question he did not know how to pose with a question that can be carried out. He also foresaw the objection from interiority: in the section "The Argument from Consciousness" he replies that such a position, consistently followed through, would lead to solipsism, since for another human being, too, we have no evidence other than behaviour: "In short then, I think that most of those who support the argument from consciousness could be persuaded to abandon it rather than be forced into the solipsist position."
+Turing knew exactly what he was doing. He deliberately replaced a question he did not know how to pose with a question that can be carried out. He also foresaw the objection from interiority. In the section "The Argument from Consciousness" he takes it at its word: if the only way to be sure that a machine thinks is to be the machine and feel oneself thinking, then the only way to be sure that another person thinks is to be that person. Followed through, the objection leaves each of us certain only of our own mind, which is solipsism. In ordinary life we avoid it through what Turing calls the "polite convention" that everyone thinks, and we extend that convention on the evidence of behaviour alone: "In short then, I think that most of those who support the argument from consciousness could be persuaded to abandon it rather than be forced into the solipsist position." (Turing 1950, p. 447)
 
 A limit is the place where a measuring instrument ceases to have jurisdiction. A thermometer is not in error when it fails to measure pressure. The imitation game is not in error when it fails to measure the stake. The problem arises only when the thermometer's reading is taken for a weather forecast, that is, when the result of the blind test is read as a verdict on whether someone has remained in the game.
 
@@ -60,7 +60,7 @@ At this point, where the use of words settles what the test cannot, Wittgenstein
 
 The two men met. In 1939, in Cambridge, Turing attended Wittgenstein's lectures on the foundations of mathematics, published from the notes of Bosanquet, Malcolm, Rhees and Smythies as *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939* (edited by Cora Diamond, The Harvester Press, 1976). In the notes Turing is a constant interlocutor who defends the possibility of catching a contradiction in a calculus and removing it. The discussion of contradiction takes place at the end of Lecture XXI and in Lecture XXII (pp. 210–219): Wittgenstein asks, "And what about a 'hidden contradiction'? Is it there as long as it is hidden?", and Turing replies, "You cannot be confident about applying your calculus until you know that there is no hidden contradiction in it" (both p. 217). The reply leaves Wittgenstein's question standing: what would it even mean for a system to "contain" a contradiction while no one has made use of it?
 
-Wittgenstein also left a remark on Turing's machines that is often quoted. It stands in the *Remarks on the Philosophy of Psychology* (vol. I, §1096): "Turing's 'machines'. These machines are humans who calculate. And one might express what he says also in the form of games." [to be verified] Rossella Lupacchini ("Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 2026) reads it alongside Turing's paper of 1936, in which "computer" still means a human being with a pencil.
+Wittgenstein also left a remark on Turing's machines that is often quoted. It stands in the *Remarks on the Philosophy of Psychology* (vol. I, §1096): "Turing's 'Machines'. These machines are humans who calculate. And one might express what he says also in the form of games." Rossella Lupacchini ("Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 2026) reads it alongside Turing's paper of 1936, in which "computer" still means a human being with a pencil.
 
 Turing's machine of 1936 is an abstraction of a human being following a rule: a finite number of states, a tape, the next symbol, the next step. Whatever can be carried out by mechanical rule-following can be carried out by the universal machine. For Turing this is the end of the question of what computation is. For Wittgenstein it is only the beginning of the question of what following a rule is.
 
@@ -100,7 +100,7 @@ Early symbolic artificial intelligence was, structurally, the Tractatus in a mac
 
 The symbolic programme was right about one thing: a large part of what we had called intelligence is indeed procedure. It went wrong in estimating how much had been left outside the rules and how costly it would be to reach. The periods of reduced funding and disappointment known as the "winters" of artificial intelligence can also be read as a history of collisions with that remainder. The ALPAC report *Language and Machines: Computers in Translation and Linguistics* (National Academy of Sciences, 1966) concluded: "we do not have useful machine translation. Further, there is no immediate or predictable prospect of useful machine translation." Lighthill's survey "Artificial Intelligence: A General Survey" (commissioned by the Science Research Council, published in early 1973) attributed the disappointments to the neglect of the "combinatorial explosion", singling out machine translation; it was critical of core areas such as robotics and language processing, and it supported applications in automation.
 
-Today's statistical language models are interesting because they seem to have read the later Wittgenstein. They work with use, and they learn the network of similarities from a vast number of examples, without searching for the essence of "game". Pennisi and Falzone, in "Wittgenstein, Turing and AI. An interview with ChatGPT" (*Rivista Italiana di Filosofia del Linguaggio*, published 2 November 2024), go so far as to see chatbots as proof that the theory of language-games is applicable. Toth, in the manuscript "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence" (preprint on PhilArchive, April 2026), rejects both the thesis that the models understand and the thesis that they are "stochastic parrots", and shifts the question to whether they participate in the practices that give language its meaning; the paper explicitly mentions the "largely forgotten Margaret Masterman/Cambridge Language Research Unit connection". The collection *Wittgenstein and Artificial Intelligence* (ed. Brian Ball, Alice C. Helliwell and Alessandro Rossi, Anthem Press, September 2024, two volumes: vol. I *Mind and Language*, vol. II *Values and Governance*) opens its first volume with Diane Proudfoot's chapter "Wittgenstein and Turing on AI: Myth Versus Reality".
+Today's statistical language models are interesting because they seem to have read the later Wittgenstein. They work with use, and they learn the network of similarities from a vast number of examples, without searching for the essence of "game". Pennisi and Falzone, in "Wittgenstein, Turing and AI. An interview with ChatGPT" (*Rivista Italiana di Filosofia del Linguaggio*, published 2 November 2024), go so far as to see chatbots as proof that the theory of language-games is applicable. Toth, in the manuscript "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence" (preprint on PhilArchive, April 2026), rejects both the thesis that the models understand and the thesis that they are "stochastic parrots", and shifts the question to whether they participate in the practices that give language its meaning; the paper explicitly mentions the "largely forgotten Margaret Masterman/Cambridge Language Research Unit connection". The collection *Wittgenstein and Artificial Intelligence* (ed. Alice C. Helliwell, Alessandro Rossi and Brian Ball, Anthem Press, September 2024, two volumes: vol. I *Mind and Language*, vol. II *Values and Governance*) opens its first volume with Diane Proudfoot's chapter "Wittgenstein and Turing on AI: Myth Versus Reality".
 
 The distinction drawn by this text is narrower than all three: the model has a record of use; it has the trace of a vast number of games, but none of them can hold it to a move. This describes what the blind test cannot see, however well the machine passes it; whether the machine thinks is left undecided.
 
@@ -124,13 +124,14 @@ In US copyright practice, protection turns on the human contribution: purely AI-
 
 - ALPAC (Automatic Language Processing Advisory Committee), *Language and Machines: Computers in Translation and Linguistics*, Publication 1416, National Academy of Sciences, National Research Council, Washington, D.C., 1966. https://aclanthology.org/www.mt-archive.info/ALPAC-1966.pdf
 - Anthropic, "How Claude marks AI-generated content", Claude Help Center. https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content
+- Anthropic, "How Claude marks AI-generated content", Claude Help Center, archived 1 October 2026. https://web.archive.org/web/20261001070237/https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content
 - Anthropic, "How Claude's text watermark works", 14 August 2026. https://www.anthropic.com/news/claude-text-watermark
 - Anthropic, "Scaling Misuse Detection with Self-Assessment", 16 October 2026. https://safeguards.anthropic.com/2026/self-assessment/
+- Anthropic, "Claude Platform release notes", entries for 3 November 2026 and 16 November 2026. https://platform.claude.com/docs/en/release-notes/overview
 - Ashby, W. Ross, *An Introduction to Cybernetics*, Chapman & Hall, London, 1956, ch. 6, "The Black Box", p. 86. https://pespmc1.vub.ac.be/books/IntroCyb_old.pdf
 - Assemblée nationale, Projet de loi de finances pour 2027 (no. 3210), amendment no. I-1358, adopted 30 October 2026. https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/AN/1358
 - Assemblée nationale, public vote no. 9759 on the first part of the Projet de loi de finances pour 2027 (rejected), 4 November 2026. https://www.assemblee-nationale.fr/dyn/17/scrutins/9759
-- Ball, Brian, Alice C. Helliwell and Alessandro Rossi (eds.), *Wittgenstein and Artificial Intelligence*, 2 vols., Anthem Press, 2024.
-- Is It Watermarked?, "Claude Watermark: Which Claude Models Are Watermarked?", checked 22 December 2026. https://isitwatermarked.com/claude/
+- Helliwell, Alice C., Alessandro Rossi and Brian Ball (eds.), *Wittgenstein and Artificial Intelligence*, 2 vols., Anthem Press, 2024.
 - Lighthill, James, "Artificial Intelligence: A General Survey", in *Artificial Intelligence: A Paper Symposium*, Science Research Council, London, 1973. https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm
 - Lupacchini, Rossella, "Wittgenstein, Turing, and the Intelligence of Games", *Philosophies* 11(1), 10, 2026. https://www.mdpi.com/2409-9287/11/1/10
 - McCarthy, J., M. L. Minsky, N. Rochester and C. E. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence", 31 August 1955. http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf
@@ -138,11 +139,12 @@ In US copyright practice, protection turns on the human contribution: purely AI-
 - *Thaler v. Perlmutter*, No. 23-5233, 130 F.4th 1039 (D.C. Cir., 18 March 2025). https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf
 - Toth, Ben, "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence", manuscript/preprint, PhilArchive, April 2026. https://philarchive.org/rec/TOTNGN
 - Turing, A. M., "On Computable Numbers, with an Application to the Entscheidungsproblem", *Proceedings of the London Mathematical Society*, series 2, vol. 42 (1936–37), pp. 230–265. https://doi.org/10.1112/plms/s2-42.1.230
+- Turing, A. M., "On Computable Numbers, with an Application to the Entscheidungsproblem. A Correction", *Proceedings of the London Mathematical Society*, series 2, vol. 43 (1938), pp. 544–546. https://doi.org/10.1112/plms/s2-43.6.544
 - Turing, A. M., "Computing Machinery and Intelligence", *Mind* LIX/236 (October 1950), pp. 433–460. https://academic.oup.com/mind/article/LIX/236/433/986238
 - U.S. Copyright Office, *Copyright and Artificial Intelligence, Part 2: Copyrightability*, January 2025. https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf
 - Wiener, Norbert, *Cybernetics: or Control and Communication in the Animal and the Machine*, 2nd ed., The M.I.T. Press, Cambridge, Massachusetts, 1961, preface to the second edition, pp. x–xi, n. 1.
 - Wittgenstein, Ludwig, *Filozofijska istraživanja*, translated by Igor Mikecin, Nakladni zavod Globus, Zagreb, 1998.
-- Wittgenstein, Ludwig, *Philosophical Investigations*, translated by G. E. M. Anscombe, Macmillan, 1958 (first published by Basil Blackwell, 1953), §§43, 67, 201, 202.
+- Wittgenstein, Ludwig, *Philosophical Investigations*, translated by G. E. M. Anscombe, Basil Blackwell, Oxford, third edition 1967, reprint 1986 (first published 1953), §§43, 67, 201, 202.
 - Wittgenstein, Ludwig, *Remarks on the Philosophy of Psychology*, vol. I, edited by G. E. M. Anscombe and G. H. von Wright, translated by G. E. M. Anscombe, Blackwell, Oxford, 1980, §1096.
 - Wittgenstein, Ludwig, *Tractatus Logico-Philosophicus*, translated by C. K. Ogden, Kegan Paul, 1922, preface and proposition 7. https://www.gutenberg.org/ebooks/5740
 - *Wittgenstein's Lectures on the Foundations of Mathematics, Cambridge, 1939*, edited by Cora Diamond, The Harvester Press, 1976, Lectures XXI–XXII, pp. 210–219.
@@ -152,11 +154,13 @@ English quotations are given as in the source. Quotations from the *Philosophica
 
 Translated from the Croatian by the author with the assistance of Claude Opus 5.6; reviewed by the author.
 
+Previous SHA-256: 0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68
+
 ## Glossary
 
 - blind test (*slijepa proba*): a procedure in which the name is removed from the output before it is judged
 - stake (*stavka*): what someone can lose in an act because they chose
 - black box (*crna kutija*): a system known only through the relation between its input and output
-- sandbox (*sandbox*), at the output (*na izlazu*) or on volume (*na volumenu*): a mark or count applied to what comes out, leaving the capability open
+- sandbox, at the output (*sandbox na izlazu*) or on volume (*sandbox na volumenu*): a mark or count applied to what comes out, leaving the capability open
 - withdrawal (*uzmak*): a retreat from the field in which a claim can be checked
-- digital *l'art pour l'art* (*digitalni larpurlartizam*): digital production pursued for its own sake
+- digital *l'art pour l'art* (*digitalni larpurlartizam*): the refusal to use beauty as a means to an end, even when it can be produced freely
