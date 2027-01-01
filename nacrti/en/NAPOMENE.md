@@ -49,7 +49,7 @@ Ostali stalni izbori: raspodjela sudova = distribution of judgements; postavka =
 
 ## Provjera citata
 
-Potvrđeno usporedbom s punim tekstom:
+Potvrđeno usporedbom s tekstom izvora:
 
 - Turing 1950., svi navodi, prema tekstu časopisa *Mind* LIX/236: https://academic.oup.com/mind/article/LIX/236/433/986238 i prijepisu https://courses.cs.umbc.edu/471/papers/turing.pdf
 - *Philosophical Investigations*, prijevod G. E. M. Anscombe, §§43, 67, 201, 202, prema neslužbenom digitalnom prijepisu izdanja Macmillan 1958. na archive.org. Prije objave usporediti s tiskanim izdanjem. Hacker/Schulte (2009.) u §202 ima „following a rule”.
@@ -71,3 +71,6 @@ Potvrđeno usporedbom s punim tekstom:
 - **Watermark u samom prijevodu.** Anthropic navodi da Claude Opus 5.6 označava tekst (https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) i da prijevod koji izradi Claude nosi watermark (https://www.anthropic.com/news/claude-text-watermark). Nacrt ga vjerojatno nosi; detektorom nije provjereno. Esej govori upravo o toj oznaci, pa autor odlučuje hoće li je spomenuti.
 - **Naziv datoteke.** `VERZIJE.md` predviđa `slijepa-proba-en.md`, a nacrt se prema zadatku zove `blind-trial.md`.
 - **Svaka izmjena nacrta mijenja njegov SHA-256**, pa pripremu u `priprema/` nakon pregleda treba ponoviti.
+- **Ograničenja alata.** `prepare-record` nema opciju za jezik ni za TX ID i u PDF upisuje `lang=hr`, hrvatsko zaglavlje („verzija”, „SHA-256 izvornog Markdowna”) i hrvatski naziv serije. Alat nije mijenjan. Potpuni prijedlog oznaka, s jezikom i TX ID-om, nalazi se u `priprema/arweave-oznake-en.json`. Nazivi `Language` i `Previous-TX-ID` prijedlog su izvan popisa u `ARWEAVE.md`.
+- **Oznaka `Source`** upućuje na hrvatski izvornik na Substacku jer engleski tekst nema vlastitu adresu.
+- **Mapa `priprema/` je u `.gitignore`**; ovdje je izričito dodana u Git radi pregleda.

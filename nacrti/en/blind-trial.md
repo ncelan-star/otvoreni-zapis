@@ -108,7 +108,7 @@ The symbolic programme was right about one thing: a large part of what we had ca
 
 Today's statistical language models are interesting because they seem to have read the later Wittgenstein. They work with use, and they learn the network of similarities from a vast number of examples, without searching for the essence of "game". Pennisi and Falzone, in "Wittgenstein, Turing and AI. An interview with ChatGPT" (*Rivista Italiana di Filosofia del Linguaggio*, published 2 November 2024), go so far as to see chatbots as proof that the theory of language-games is applicable. Toth, in the manuscript "Neither Ghost nor Parrot: Wittgenstein and the Philosophy of Artificial Intelligence" (preprint on PhilArchive, April 2026), rejects both the thesis that the models understand and the thesis that they are "stochastic parrots", and shifts the question to whether they participate in the practices that give language its meaning; the paper explicitly mentions the "largely forgotten Margaret Masterman/Cambridge Language Research Unit connection". The collection *Wittgenstein and Artificial Intelligence* (ed. Brian Ball, Alice C. Helliwell and Alessandro Rossi, Anthem Press, September 2024, two volumes: vol. I *Mind and Language*, vol. II *Values and Governance*) opens its first volume with Diane Proudfoot's chapter "Wittgenstein and Turing on AI: Myth Versus Reality".
 
-The cut made by this text is narrower than all three: the model has a record of use; it has the trace of a vast number of games, but none of them can hold it to a move. This describes what the blind trial cannot see, however well the machine passes it, and on whether the machine thinks it passes no verdict.
+The cut made by this text is narrower than all three: the model has a record of use; it has the trace of a vast number of games, but none of them can hold it to a move. This describes what the blind trial cannot see, however well the machine passes it; whether the machine thinks is left undecided.
 
 ## The Limit of the Measure
 
@@ -150,11 +150,9 @@ Editions added for this translation:
 
 ## Glossary
 
-| Croatian | English | Sense in this essay |
-| --- | --- | --- |
-| slijepa proba | blind trial | a procedure in which the name is removed from the output before it is judged |
-| stavka | stake | that which someone can lose in an act because they have chosen it |
-| crna kutija | black box | a system known only through the relation between its input and output |
-| sandbox (na izlazu, na volumenu) | sandbox (at the output, on volume) | a mark or count applied to what comes out, leaving the capability open |
-| uzmak | withdrawal | does not occur in this essay; proposed for the series |
-| digitalni larpurlartizam | digital *l'art pour l'art* | does not occur in this essay; proposed for the series |
+- **slijepa proba**: blind trial. A procedure in which the name is removed from the output before it is judged.
+- **stavka**: stake. That which someone can lose in an act because they have chosen it.
+- **crna kutija**: black box. A system known only through the relation between its input and output.
+- **sandbox** (*na izlazu*, *na volumenu*): sandbox (at the output, on volume). A mark or count applied to what comes out, leaving the capability open.
+- **uzmak**: withdrawal. Does not occur in this essay; proposed for the series.
+- **digitalni larpurlartizam**: digital *l'art pour l'art*. Does not occur in this essay; proposed for the series.
