@@ -10,10 +10,11 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 from . import records
+from .catalog import CATALOG
 from .jsonschema_lite import validate
 from .local import Context, RECENZIJE
 from .model import Result, PROLAZ, PAD, UPOZORENJE, NEPROVJERENO
-from .util import read_text
+from .util import read_text, sha256_file
 
 SCHEMA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schemas")
 ATTESTATION_DIR = "atestacije"
@@ -94,34 +95,76 @@ def body_has_text(body: List[str]) -> bool:
     return any(l.strip() for l in body)
 
 
+def review_files(ctx: Context) -> List[str]:
+    """RECENZIJE.md, zatim RECENZIJE-*.md redom iz kataloga i oni kojih u katalogu nema."""
+    found = {n for n in os.listdir(ctx.root) if re.match(r"^RECENZIJE-.+\.md$", n)}
+    ordered = [RECENZIJE]
+    for z in ctx.catalog or []:
+        for n in z["recenzije"]:
+            if n not in ordered:
+                ordered.append(n)
+    return ordered + sorted(found - set(ordered))
+
+
 def check_reviews(ctx: Context) -> List[Result]:
+    out: List[Result] = []
+    counts: Dict[str, int] = {}   # broj recenzija po zapisu; numeracija se nastavlja kroz datoteke
+    for name in review_files(ctx):
+        out.extend(_check_review_file(ctx, name, counts))
+    return out
+
+
+def _check_review_file(ctx: Context, name: str, counts: Dict[str, int]) -> List[Result]:
     G = "struktura"
     out: List[Result] = []
-    p = ctx.path(RECENZIJE)
+    first_file = name == RECENZIJE
+    p = ctx.path(name)
     if not os.path.isfile(p):
-        return [Result(RECENZIJE, "datoteka postoji", PAD, "postoji", "ne postoji", group=G)]
+        return [Result(name, "datoteka postoji", PAD, "postoji", "ne postoji", group=G)]
     text = read_text(p)
+    item = next((z for z in ctx.catalog or [] if name in z["recenzije"]), None)
+    if ctx.catalog is not None and item is None:
+        out.append(Result(name, "navedena u katalogu stranice", PAD, CATALOG, "nije navedena",
+                          note="recenzije iz ove datoteke ne bi bile prikazane", group=G))
     record = records.review_record_file(text)
-    record_hash = ctx.actual_sha.get(record) if record else None
+    record_hash = None
+    if record and os.path.isfile(ctx.path(record)):
+        record_hash = ctx.actual_sha.get(record) or sha256_file(ctx.path(record))
+    if not first_file:
+        claim = next((c.value for c in records.review_hash_claims(text)), None)
+        out.append(Result(name, "zapis u zaglavlju", PROLAZ if record_hash and claim == record_hash else PAD,
+                          record_hash or "SHA-256 (<postojeća datoteka>): <hash>", claim or "nije naveden", group=G))
+        if item and record and record != item["markdown"]:
+            out.append(Result(name, "zapis prema katalogu", PAD, item["markdown"], record, group=G))
+    for no, line in enumerate(text.splitlines(), start=1):
+        if re.match(r"^#+\s*Recenzija\b", line) and not HEAD_RE.match(line):
+            out.append(Result(name, f"naslov recenzije, redak {no}", PAD, "## Recenzija N — naziv", line, group=G))
     reviews = parse_reviews(text)
     if not reviews:
-        return [Result(RECENZIJE, "recenzije", PAD, "barem jedna recenzija", "nijedna", group=G)]
+        out.append(Result(name, "recenzije", PAD if first_file else PROLAZ,
+                          "barem jedna recenzija" if first_file else "nula ili više recenzija", "nijedna", group=G))
+        return out
+    start = counts.get(record or name, 0)
+    counts[record or name] = start + len(reviews)
     for i, r in enumerate(reviews, start=1):
-        subj = f"Recenzija {r.number} ({r.name})"
-        if r.number != i:
-            out.append(Result(subj, "redni broj", PAD, str(i), str(r.number), group=G))
-        expected_style = "zaglavlje" if i == 1 else "popis"
-        out.append(Result(subj, "oblik metapodataka", PROLAZ if r.style == expected_style else PAD,
-                          "operater, model i datum u zaglavlju" if i == 1 else "popis polja",
+        subj = f"Recenzija {r.number} ({r.name})" if first_file else f"{name}: recenzija {r.number} ({r.name})"
+        header = first_file and i == 1
+        if r.number != start + i:
+            out.append(Result(subj, "redni broj", PAD, str(start + i), str(r.number), group=G))
+        out.append(Result(subj, "oblik metapodataka", PROLAZ if r.style == ("zaglavlje" if header else "popis") else PAD,
+                          "operater, model i datum u zaglavlju" if header else "popis polja",
                           {"zaglavlje": "u zaglavlju", "popis": "popis polja"}.get(r.style, "nije pronađen"),
                           line_info(r), group=G))
-        for key in ("Operator", "Model", "Datum"):
+        orcid = r.fields.get("ORCID")
+        for key in (("Datum",) if orcid else ("Operator", "Model", "Datum")):
             if not r.fields.get(key):
                 out.append(Result(subj, f"polje {key}", PAD, "navedeno", "nedostaje", group=G))
+        if orcid and not re.match(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$", orcid):
+            out.append(Result(subj, "format ORCID-a", PAD, "0000-0000-0000-0000", orcid, group=G))
         d = r.fields.get("Datum")
         if d and parse_date(d) is None:
             out.append(Result(subj, "format datuma", PAD, "GGGG-MM-DD ili „27. prosinca 2026.”", d, group=G))
-        if i > 1:
+        if not header:
             h = r.fields.get("Hash zapisa (SHA-256)")
             if not h:
                 out.append(Result(subj, "polje Hash zapisa (SHA-256)", PAD, "navedeno", "nedostaje", group=G))
@@ -130,9 +173,9 @@ def check_reviews(ctx: Context) -> List[Result]:
                                   record_hash, h, group=G))
         out.append(Result(subj, "vrsta recenzije", PROLAZ if r.kind != "nepoznato" else PAD,
                           "ljudska (ORCID) ili strojna (operater, model, datum)", r.kind, group=G))
-        if r.kind == "strojna":
-            out.append(Result(subj, "kriptografski potpis", NEPROVJERENO, "atestacija EAS ili NIP-32", "nije priložena",
-                              note="recenzija je potpisana imenom u tekstu; kriptografska atestacija ne postoji",
+        if r.kind != "nepoznato":
+            out.append(Result(subj, "kriptografski potpis", NEPROVJERENO, "atestacija EAS ili NIP-32", "nije provjeren",
+                              note="recenzija je potpisana imenom u tekstu; atestacije se provjeravaju zasebno",
                               required=False, group=G))
     return out
 

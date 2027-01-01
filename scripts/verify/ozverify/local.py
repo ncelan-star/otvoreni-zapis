@@ -3,6 +3,7 @@ import os
 from typing import List, Optional
 
 from . import records
+from .catalog import CATALOG, load_catalog
 from .model import Result, PROLAZ, PAD, UPOZORENJE, NEPROVJERENO
 from .pdf import count_pages, pdf_title
 from .records import format_size
@@ -27,6 +28,12 @@ class Context:
         self.actual_sha = {}
         self.actual_size = {}
         self._pages = {}
+        self.catalog = None
+        self.catalog_error = None
+        try:
+            self.catalog = load_catalog(root)
+        except ValueError as e:
+            self.catalog_error = str(e)
         p = os.path.join(root, ARWEAVE)
         if os.path.isfile(p):
             self.arweave_text = read_text(p)
@@ -66,6 +73,13 @@ class Context:
     @property
     def essay_hash(self) -> str:
         return records.tag_value(self.tags.get("SHA-256", ""))
+
+    def catalog_item(self, name):
+        """Esej iz kataloga kojemu datoteka pripada (Markdown, PDF, recenzije ili popratni dokument)."""
+        for z in self.catalog or []:
+            if name in (z["markdown"], z["pdf"]) or name in z["recenzije"] or name in (z.get("popratni") or []):
+                return z
+        return None
 
     def pages(self, name):
         if name not in self._pages:
@@ -118,6 +132,9 @@ def check_local(ctx: Context) -> List[Result]:
         out.append(Result(ARWEAVE, "tablica zapisa", PAD, "tablica s nazivom, veličinom, SHA-256 i ID-em",
                           "tablica nije pronađena"))
         return out
+
+    if ctx.catalog_error:
+        out.append(Result(CATALOG, "katalog", PAD, "ispravan JSON s obaveznim poljima", ctx.catalog_error))
 
     # Obavezni zapisi: Markdown i PDF eseja
     for req in (ctx.essay_md, ctx.essay_pdf):

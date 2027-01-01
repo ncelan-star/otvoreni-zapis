@@ -25,7 +25,7 @@ def nostr(**over):
     return d
 
 
-class Structure(unittest.TestCase):
+class Base(unittest.TestCase):
     def setUp(self):
         self.repo = TempRepo()
 
@@ -39,6 +39,8 @@ class Structure(unittest.TestCase):
     def group(self, data, g, status=None):
         return [r for r in data["provjere"] if r["group"] == g and (status is None or r["status"] == status)]
 
+
+class Structure(Base):
     def test_current_reviews_are_machine(self):
         code, data = self.verify()
         kinds = [r["actual"] for r in self.group(data, "struktura") if r["check"] == "vrsta recenzije"]
@@ -98,6 +100,39 @@ class Structure(unittest.TestCase):
         self.assertEqual(self.verify()[0], 1)
 
 
+class NewReviews(Base):
+    NAME = "RECENZIJE-slijepa-proba.md"
+
+    def add(self, number=4, fields=None, heading=None):
+        fields = fields or {"ORCID": "0000-0002-1825-0097", "Datum": "2027-01-05", "Hash zapisa (SHA-256)": "`" + H + "`"}
+        text = self.repo.read(self.NAME).decode("utf-8")
+        text += "\n" + (heading or f"## Recenzija {number} — Ime Prezime") + "\n"
+        text += "".join(f"- **{k}:** {v}\n" for k, v in fields.items()) + "\nTekst recenzije.\n"
+        self.repo.write(self.NAME, text)
+
+    def test_human_review_passes(self):
+        self.add()
+        code, data = self.verify()
+        self.assertEqual(code, 0, self.group(data, "struktura", "PAD"))
+        self.assertIn("ljudska", [r["actual"] for r in self.group(data, "struktura") if r["check"] == "vrsta recenzije"])
+
+    def test_numbering_continues(self):
+        self.add(number=1)
+        self.assertEqual(self.verify()[0], 1)
+
+    def test_wrong_hash_fails(self):
+        self.add(fields={"ORCID": "0000-0002-1825-0097", "Datum": "2027-01-05", "Hash zapisa (SHA-256)": "0" * 64})
+        self.assertEqual(self.verify()[0], 1)
+
+    def test_malformed_heading_is_not_silently_skipped(self):
+        self.add(heading="## Recenzija 4 - Ime Prezime")
+        self.assertEqual(self.verify()[0], 1)
+
+    def test_file_outside_catalog_fails(self):
+        self.repo.write("RECENZIJE-zaboravljena.md", self.repo.read(self.NAME))
+        self.assertEqual(self.verify()[0], 1)
+
+
 class Immutability(unittest.TestCase):
     def setUp(self):
         self.repo = TempRepo()
@@ -154,6 +189,59 @@ class Immutability(unittest.TestCase):
         self.commit()
         _, res = self.check()
         self.assertTrue(any(r["subject"] == "ARWEAVE.md" and r["status"] == "PAD" for r in res))
+
+    def add_entry(self, **over):
+        d = {"id": 1, "datum": "2027-01-15", "vrsta": "zakonsko_uklanjanje_iz_prikaza", "pravna_osnova": "DSA, čl. 16",
+             "propis": "DSA", "autor_ili_operater": "Nikola Čelan", "zapis_sha256": H, "prethodni_sha256": None,
+             "opseg": "lokalni_prikaz", "opis": "Prvi unos."}
+        d.update(over)
+        text = self.repo.read("INTERVENCIJE.md").decode("utf-8").replace("\nNema unosa.\n", "\n")
+        self.repo.write("INTERVENCIJE.md", text + "\n```json\n" + json.dumps(d, ensure_ascii=False) + "\n```\n")
+
+    def failed(self, subject):
+        code, res = self.check()
+        return code == 1 and any(r["subject"] == subject and r["status"] == "PAD" for r in res)
+
+    def test_intervention_append_passes(self):
+        self.add_entry()
+        self.commit()
+        self.assertEqual(self.check()[0], 0)
+        self.repo.git("tag", "-f", "osnova")
+        self.add_entry(id=2, vrsta="vracanje_u_prikaz")
+        self.commit()
+        self.assertEqual(self.check()[0], 0)
+
+    def test_intervention_edit_delete_and_reorder_fail(self):
+        empty = self.repo.read("INTERVENCIJE.md")
+        self.add_entry()
+        self.add_entry(id=2, opis="Drugi unos.")
+        self.commit()
+        self.repo.git("tag", "-f", "osnova")
+        full = self.repo.read("INTERVENCIJE.md").decode("utf-8")
+        self.repo.replace("INTERVENCIJE.md", "Prvi unos.", "Prepravljeno.")
+        self.commit()
+        self.assertTrue(self.failed("INTERVENCIJE.md"))
+        self.repo.write("INTERVENCIJE.md", empty)
+        self.commit()
+        self.assertTrue(self.failed("INTERVENCIJE.md"))
+        head, a, b = full.split("```json\n")
+        self.repo.write("INTERVENCIJE.md", head + "```json\n" + b + "```json\n" + a)
+        self.commit()
+        self.assertTrue(self.failed("INTERVENCIJE.md"))
+
+    def test_new_reviews_file_is_append_only(self):
+        name = "RECENZIJE-slijepa-proba.md"
+        original = self.repo.read(name)
+        self.repo.write(name, original + b"\nDodano na kraj.\n")
+        self.commit()
+        self.assertEqual(self.check()[0], 0)
+        self.repo.git("tag", "-f", "osnova")
+        self.repo.write(name, original)
+        self.commit()
+        self.assertTrue(self.failed(name))
+        self.repo.git("rm", "-q", name)
+        self.commit()
+        self.assertTrue(self.failed(name))
 
     def test_new_version_reference(self):
         self.repo.write("slijepa-proba-v02.md", "# v0.2\n\nPrethodni SHA-256: " + H + "\n")

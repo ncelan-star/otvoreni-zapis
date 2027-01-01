@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 
@@ -158,3 +159,46 @@ class ArweaveChecks(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Arweave nije provjeravan", out)
         self.assertFalse(self.gw.calls)
+
+
+class SecondEssay(ArweaveChecks):
+    """Drugi esej provjerava se prema vlastitim oznakama, a prvi i dalje prema svojima."""
+    SOURCE = "https://nikolacelan.substack.com/p/drugi-esej"
+
+    def setUp(self):
+        self.repo = TempRepo()
+        md, pdf = b"# Drugi esej\n\nTekst.\n", b"%PDF-1.7\n% bez objekata\n"
+        self.repo.write("drugi-esej.md", md)
+        self.repo.write("drugi-esej.pdf", pdf)
+        self.md_hash = hashlib.sha256(md).hexdigest()
+        rows = "".join(f"\n| `{n}` | {len(d)} B | `{hashlib.sha256(d).hexdigest()}` | `{c * 43}` | x |"
+                       for n, d, c in (("drugi-esej.md", md, "b"), ("drugi-esej.pdf", pdf, "c")))
+        self.repo.replace("ARWEAVE.md", "\n\n## Oznake", rows + "\n\n## Oznake")
+        cat = json.loads(self.repo.read("site/src/zapisi.json"))
+        cat["zapisi"].append({"slug": "drugi-esej", "serija": "filozofija-ai", "redni_broj": 2, "naslov": "Drugi esej",
+                              "markdown": "drugi-esej.md", "pdf": "drugi-esej.pdf", "autor": "Nikola Čelan",
+                              "orcid": "0009-0001-6517-5376", "datum": "2027-01-31", "izvornik": self.SOURCE})
+        self.repo.write("site/src/zapisi.json", json.dumps(cat))
+        self.gw = FakeGateway(self.repo)
+        for n in ("drugi-esej.md", "drugi-esej.pdf"):
+            self.gw.set_tag(n, "SHA-256", self.md_hash)
+            self.gw.set_tag(n, "Source", self.SOURCE)
+            self.gw.set_tag(n, "Title", "Drugi esej")
+
+    def test_first_essay_tags_on_second_essay_fail(self):
+        first = "0712aaaaada2fc273090528b8ab9c749737d51129dfe61ceabe03f232ff9bc68"
+        for tag, wrong, right in (("SHA-256", first, self.md_hash),
+                                  ("Source", "https://example.org/", self.SOURCE),
+                                  ("Title", ESSAY_TITLE, "Drugi esej")):
+            self.gw.set_tag("drugi-esej.pdf", tag, wrong)
+            code, data = self.verify()
+            self.assertEqual(code, 1, tag)
+            self.assertEqual([r["subject"] for r in self.aw(data, "PAD")], ["drugi-esej.pdf"])
+            self.gw.set_tag("drugi-esej.pdf", tag, right)
+
+    def test_record_outside_catalog_is_unchecked(self):
+        cat = json.loads(self.repo.read("site/src/zapisi.json"))
+        cat["zapisi"].pop()
+        self.repo.write("site/src/zapisi.json", json.dumps(cat))
+        code, data = self.verify()
+        self.assertEqual((code, data["rezultat"]), (1, "NEPROVJERENO"))

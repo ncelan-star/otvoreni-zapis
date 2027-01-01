@@ -66,6 +66,14 @@ class Interventions(unittest.TestCase):
         self.add(entry(zapis_sha256="a" * 64))
         self.assertEqual(self.verify()[0], 1)
 
+    def test_return_requires_earlier_removal(self):
+        self.add(entry(vrsta="vracanje_u_prikaz"))
+        self.assertEqual(self.verify()[0], 1)
+
+    def test_removal_then_return_passes(self):
+        self.add(entry(), entry(id=2, vrsta="vracanje_u_prikaz"))
+        self.assertEqual(self.verify()[0], 0)
+
     def test_id_sequence(self):
         self.add(entry(), entry(id=3))
         self.assertEqual(self.verify()[0], 1)

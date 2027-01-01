@@ -16,7 +16,7 @@ from ozverify.cli import main  # noqa: E402
 
 RECORD_FILES = ["ARWEAVE.md", "PRAVILNIK.md", "README.md", "RECENZIJE.md",
                 "slijepa-proba.md", "slijepa-proba.pdf", "specifikacija-v01.md",
-                "INTERVENCIJE.md"]
+                "INTERVENCIJE.md", "RECENZIJE-slijepa-proba.md", "site/src/zapisi.json"]
 
 
 def digest_originals():
@@ -33,6 +33,7 @@ class TempRepo:
     def __init__(self):
         self.dir = tempfile.mkdtemp(prefix="oz-test-")
         for f in RECORD_FILES:
+            os.makedirs(os.path.dirname(os.path.join(self.dir, f)), exist_ok=True)
             shutil.copyfile(os.path.join(REPO, f), os.path.join(self.dir, f))
 
     def path(self, name):
